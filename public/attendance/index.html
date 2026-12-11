@@ -1,0 +1,241 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Attendance</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#047857"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--b:#047857;--b2:#059669;--bg:#f2f6f4;--cd:#fff;--tx:#18231e;--mu:#62736b;--bd:#dfe9e4;--no:#dc2626;--ok:#047857;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1713;--cd:#17221c;--tx:#eaf3ee;--mu:#93a79c;--bd:#26362d;--ok:#34d399}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 46px;display:flex;align-items:center;gap:12px;border-radius:0 0 28px 28px}
+header img{width:46px;height:46px;border-radius:14px;background:#fff;object-fit:contain;padding:3px}header b{font-size:19px;display:block}header small{opacity:.9}
+main{max-width:720px;margin:-30px auto 0;padding:0 14px}
+.card{background:var(--cd);border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:0 6px 22px rgba(10,60,40,.08);border:1px solid var(--bd)}
+h3{margin:0 0 8px;font-size:16px}.mu{color:var(--mu);font-size:13px}
+input,select,button{font:inherit;color:inherit;border:1px solid var(--bd);background:var(--bg);border-radius:12px;padding:10px 12px;max-width:100%}input,select{width:100%}
+button{cursor:pointer;background:var(--cd);font-weight:600}button.pri{background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;border:0}button.sm{padding:6px 10px;font-size:13px}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0}label input,label select{margin-top:4px;color:var(--tx)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1;min-width:130px}.row>label{margin:0}
+.rw{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd);cursor:pointer}.rw:last-child{border:0}.nm{font-weight:600;flex:1;min-width:0}
+.av{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--bg);flex:0 0 auto}
+.st{font-size:13px;font-weight:700;min-width:70px;text-align:right;color:var(--mu)}.st.on{color:var(--ok)}
+#cam{display:none;position:relative;border-radius:16px;overflow:hidden;background:#000;margin:8px 0}#cam video{width:100%;display:block;max-height:46vh;object-fit:cover}
+#cam::after{content:"";position:absolute;inset:18% 18%;border:3px solid rgba(255,255,255,.85);border-radius:16px;pointer-events:none}
+#res{display:none;padding:10px 12px;border-radius:14px;margin:8px 0;font-weight:600}#res.ok{display:block;background:#d1fae5;color:#065f46}#res.dup{display:block;background:#fef3c7;color:#92400e}#res.bad{display:block;background:#fee2e2;color:#991b1b}
+.bt{display:block;text-align:center;cursor:pointer;border:1px solid var(--bd);background:var(--cd);font-weight:600;border-radius:12px;padding:10px 12px;margin:0}
+.sum{font-size:22px;font-weight:800}.empty{text-align:center;padding:26px 18px}
+#t{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;opacity:0;transition:.25s;z-index:20;pointer-events:none;max-width:90%;text-align:center}#t.on{opacity:1}
+
+.tabs{display:flex;gap:8px;margin:0 0 10px}.tabs button{flex:1}.tabs button.on{background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;border:0}
+.fee{font-size:12px;color:var(--no);font-weight:700;margin-top:2px}.chip{padding:2px 8px;font-size:11px;border-radius:20px}
+.rw .sm{flex:0 0 auto;padding:6px 9px}.mu.a{color:var(--no)}
+#sh{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+#sh .box{background:var(--cd);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+#sh textarea{width:100%;min-height:120px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px;resize:vertical}
+#sh .row>button{min-width:120px}button:disabled{opacity:.45}
+.cfg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cfg label{margin:0}
+</style></head><body>
+<div id="app"></div><div id="t"></div>
+<script>
+const $=s=>document.querySelector(s),esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('#t');t.textContent=m;t.className='on';clearTimeout(toast.h);toast.h=setTimeout(()=>t.className='',2400)}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const hhmm=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+let R=null,A={},P={},U={date:today(),g:'',cam:0,mode:'in',cfg:0,sh:null,lk:null};
+let C={close:'14:30',grace:10,blk:30,fee:500,base:0,cur:'₦',cc:'234',auto:1};
+try{Object.assign(C,JSON.parse(localStorage.getItem('attcfg1'))||{})}catch(e){}
+try{P=JSON.parse(localStorage.getItem('pik1'))||{}}catch(e){}
+const saveP=()=>{try{localStorage.setItem('pik1',JSON.stringify(P))}catch(e){toast('Phone storage is full')}};
+const saveC=()=>{try{localStorage.setItem('attcfg1',JSON.stringify(C))}catch(e){}};
+const pday=()=>P[U.date]=P[U.date]||{},wday=()=>P[U.date+'~w']=P[U.date+'~w']||{};
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const toMin=s=>{const m=/^(\d+):(\d+)/.exec(s||'');return m?+m[1]*60+ +m[2]:0};
+const fmt12=s=>{const m=toMin(s),h=Math.floor(m/60);return (h%12||12)+':'+String(m%60).padStart(2,'0')+' '+(h<12?'AM':'PM')};
+const money=v=>C.cur+Number(v||0).toLocaleString();
+const fdate=()=>new Date(U.date+'T00:00').toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'});
+function feeFor(mn){const late=mn-toMin(C.close);if(late<=(+C.grace||0))return{m:Math.max(late,0),f:0};return{m:late,f:(+C.base||0)+Math.ceil(late/(+C.blk||30))*(+C.fee||0)}}
+const pup=k=>(R.pupils||[]).find(p=>'p:'+p.id==k);
+function waNum(ph){let d=String(ph||'').replace(/\D/g,'');if(!d)return'';if(d[0]=='0')d=(C.cc||'234')+d.slice(1);return d}
+const phOf=k=>waNum((pup(k)||{}).ph);
+const sch=()=>set().school||'the school';
+
+/* ---------- sync with the school server (attendance + pickups shared by every phone) ---------- */
+let OB=[],FEES=[],SY={st:'',msg:'',busy:0};try{OB=JSON.parse(localStorage.getItem('att_ob'))||[]}catch(e){}
+try{FEES=JSON.parse(localStorage.getItem('att_fees'))||[]}catch(e){}
+const saveOB=()=>{try{localStorage.setItem('att_ob',JSON.stringify(OB));localStorage.setItem('att_fees',JSON.stringify(FEES))}catch(e){}};
+const clsK=k=>k.slice(0,2)=='s:'?STAFF:((pup(k)||{}).cls||'');
+const strip=r=>{const o={};['n','t','mn','m','f','p','a','e'].forEach(f=>{if(r[f]!=null)o[f]=r[f]});return o};
+let pt=0;const schedPush=()=>{clearTimeout(pt);pt=setTimeout(pushOps,1500)};
+function sync(kind,k,d){d=d||U.date;const c=clsK(k);if(!c)return;const rec=((kind=='in'?A:P)[d]||{})[k],ts=Date.now();if(rec)rec.ts=ts;
+ OB=OB.filter(x=>!(x.d==d&&x.kind==kind&&x.k==k&&!x.merge));OB.push({d,c,kind,k,rec:rec?strip(rec):null,ts});saveOB();saveA();saveP();schedPush();softRender()}
+function migrate(){if(localStorage.getItem('att_mig1')||!R||!R.pupils)return;
+ [['in',A],['out',P]].forEach(([kind,M])=>Object.keys(M).forEach(d=>{if(d.includes('~')||!/^\d{4}-\d{2}-\d{2}$/.test(d))return;Object.entries(M[d]).forEach(([k,r])=>{const c=clsK(k);if(c&&c!=STAFF||c==STAFF&&localStorage.getItem('res_adm'))OB.push({d,c,kind,k,rec:strip(r),ts:r.ts||Date.parse(d+'T00:00:00')||1})})}));
+ saveOB();try{localStorage.setItem('att_mig1','1')}catch(e){}}
+async function pushOps(){if(SY.busy||!OB.length||!navigator.onLine||!sCode())return;SY.busy=1;const batch=OB.slice(0,50);
+ try{const j=await sapi('att_push',{ops:batch.map(({d,c,kind,k,rec,ts,merge})=>({d,c,kind,k,rec,ts,merge}))});OB=OB.filter(x=>!batch.includes(x));saveOB();SY.st='ok';
+  if((j.res||[]).some(r=>r=='noaccess'))toast('⚠ Some changes were not allowed for your class')}
+ catch(e){SY.st=e.status?'err':'off';SY.msg=e.message}
+ SY.busy=0;softRender();if(SY.st=='ok'&&OB.length)schedPush()}
+function mergeSrv(d,j){let ch=0;(j.recs||[]).forEach(({key,rec})=>{const i=key.indexOf('|'),kind=key.slice(0,i),k=key.slice(i+1),M=kind=='in'?A:P,dm=M[d]=M[d]||{};
+  if(OB.some(x=>x.d==d&&x.kind==kind&&x.k==k))return;const loc=dm[k];
+  if(rec.x){if(loc&&(loc.ts||0)<=rec.ts){delete dm[k];ch=1}return}
+  if(!loc||(loc.ts||0)<rec.ts){dm[k]=rec;ch=1}});if(ch){saveA();saveP()}}
+async function pull(){if(!navigator.onLine||!sCode()||!R||!R.pupils||SY.pulling)return;SY.pulling=1;const d=U.date;
+ try{await pushOps();const j=await sapi('att_pull',{d});mergeSrv(d,j);FEES=(j.fees||[]);saveOB();if(!OB.length){SY.st='ok'}}
+ catch(e){SY.st=e.status?'err':'off';SY.msg=e.message}
+ SY.pulling=0;softRender()}
+const syncBadge=()=>!sCode()?'':OB.length?'⏳ '+OB.length+' waiting to sync':SY.st=='ok'?'✓ Synced':SY.st=='err'?'⚠ '+esc(SY.msg||'Not synced'):SY.st=='off'?'Offline · saved on this phone':'';
+function unpaidList(){const seen=new Set(),out=[];Object.keys(P).forEach(d=>{if(d.includes('~'))return;Object.entries(P[d]).forEach(([k,r])=>{if(!r.f)return;seen.add(d+'|'+k);if(!r.p)out.push({d,k,n:r.n,c:clsK(k),f:r.f})})});
+ FEES.forEach(f=>{if(!seen.has(f.d+'|'+f.k))out.push({d:f.d,k:f.k,n:f.n,c:f.c,f:f.f})});return out.sort((a,b)=>b.d<a.d?-1:b.d>a.d?1:String(a.n).localeCompare(String(b.n)))}
+function markPaid(d,k){const r=(P[d]||{})[k];if(r){r.p=1;sync('out',k,d)}else{const f=FEES.find(x=>x.d==d&&x.k==k);if(!f)return;FEES=FEES.filter(x=>x!=f);OB.push({d,c:f.c,kind:'out',k,rec:{p:1},merge:1,ts:Date.now()});saveOB();schedPush();softRender()}}
+
+/* ---------- automatic SMS (needs the server set up with Termii) ---------- */
+let SMS={on:false,left:0};try{SMS=Object.assign(SMS,JSON.parse(localStorage.getItem('att_sms')||'{}'))}catch(e){}
+let Q=[];try{Q=JSON.parse(localStorage.getItem('att_sq'))||[]}catch(e){}
+const saveQ=()=>{try{localStorage.setItem('att_sq',JSON.stringify(Q))}catch(e){}};
+const sCode=()=>{let c=localStorage.getItem('res_adm');if(c)return c;try{return(JSON.parse(localStorage.getItem('res_tch'))||{}).c||''}catch(e){return''}};
+async function sapi(a,b){const r=await fetch('/.netlify/functions/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,s:localStorage.getItem('res_sid')||'',code:sCode(),cc:C.cc,...b})});const j=await r.json().catch(()=>({}));if(!r.ok){const e=Error(j.error||'Server error');e.status=r.status;throw e}return j}
+const saveSMS=()=>{try{localStorage.setItem('att_sms',JSON.stringify(SMS))}catch(e){}};
+const softRender=()=>{if(!U.cam&&!U.sh)render()};
+async function smsInfo(){if(!sCode())return;try{const j=await sapi('sms_info',{});SMS={on:!!j.enabled,left:j.left||0};saveSMS();softRender()}catch(e){if(e.status){SMS.on=false;saveSMS();softRender()}}}
+const refOf=(kind,k)=>U.date+'|'+k.slice(2)+'|'+kind;
+function mkItem(kind,k,r){const it={kind,pid:k.slice(2),d:U.date,cur:C.cur,close:fmt12(C.close)};if(kind=='in')it.t=r.t;else if(kind=='out'){it.t=r.t;it.m=r.m;it.f=r.f}else{const f=feeFor(nowMin());it.f=f.f;it.inc=C.fee;it.blk=C.blk}return it}
+function enqueue(kind,k){if(!(SMS.on&&C.auto)||k.slice(0,2)!='p:'||U.date!=today()||!phOf(k))return;const rec=kind=='in'?day()[k]:pday()[k];if(!rec||rec.a)return;
+ const it=mkItem(kind,k,rec);it.ref=refOf(kind,k);it.due=Date.now()+20000;it.tries=0;Q=Q.filter(x=>x.ref!=it.ref);Q.push(it);saveQ();setTimeout(flush,20500)}
+function dequeue(kind,k){const r=refOf(kind,k);if(Q.some(x=>x.ref==r)){Q=Q.filter(x=>x.ref!=r);saveQ()}}
+function syncRef(ref){const a=ref.split('|');sync(a[a.length-1],'p:'+a.slice(1,-1).join('|'),a[0])}
+function recOf(ref){const a=ref.split('|'),d=a[0],kind=a[a.length-1],k='p:'+a.slice(1,-1).join('|');return{kind,rec:((kind=='in'?A:P)[d]||{})[k]}}
+const SMSG={nophone:'No parent phone saved',nopupil:'Pupil not on the server yet (sync the Results app)',noaccess:'Only the class teacher can alert this class',limit:'Monthly SMS limit reached',bad:'Bad request',fail:'The SMS provider could not send it'};
+let fl=0;
+async function flush(){if(fl||!navigator.onLine)return;const due=Q.filter(x=>x.due<=Date.now()).slice(0,10);if(!due.length)return;fl=1;
+ try{const j=await sapi('sms_send',{items:due.map(x=>({kind:x.kind,pid:x.pid,d:x.d,t:x.t,m:x.m,f:x.f,cur:x.cur,close:x.close}))});
+  let msg='';
+  j.results.forEach(r=>{const q=Q.find(x=>x.ref==r.ref),o=recOf(r.ref);if(!q)return;
+   if(r.st=='sent'||r.st=='dup'){if(o.rec){o.rec.a=2;delete o.rec.e;syncRef(r.ref)}Q=Q.filter(x=>x!=q)}
+   else if(r.st=='fail'&&++q.tries<4){q.due=Date.now()+30000}
+   else{if(o.rec){o.rec.e=r.st;syncRef(r.ref)}Q=Q.filter(x=>x!=q);msg=SMSG[r.st]||'SMS not sent'+(r.err?' ('+r.err+')':'')}});
+  if(j.left!=null){SMS.left=j.left;saveSMS()}saveA();saveP();saveQ();if(msg)toast('⚠ '+msg)}
+ catch(e){if(e.status){SMS.on=false;saveSMS();Q=Q.filter(x=>!due.includes(x));saveQ();toast('⚠ '+e.message)}else due.forEach(x=>x.due=Date.now()+15000)}
+ fl=0;softRender()}
+async function sendNow(){const{kind,k}=U.sh;if(!phOf(k))return;const rec=kind=='in'?day()[k]:kind=='out'?pday()[k]:null;const it=mkItem(kind,k,rec||{});U.sh=null;render();toast('Sending SMS…');
+ try{const j=await sapi('sms_send',{items:[it]}),r=j.results[0];
+  if(r.st=='sent'||r.st=='dup'){if(rec){rec.a=2;delete rec.e}else{wday()[k]=1}saveA();saveP();if(kind!='wait'){dequeue(kind,k);sync(kind,k)}SMS.left=j.left;saveSMS();toast(r.st=='dup'?'Already sent for today':'✓ SMS sent')}
+  else toast('⚠ '+(SMSG[r.st]||'Not sent')+(r.err?' ('+r.err+')':''))}
+ catch(e){toast('⚠ '+e.message)}render()}
+const loadR=()=>{try{R=JSON.parse(localStorage.getItem('res1'))}catch(e){R=null}};
+try{A=JSON.parse(localStorage.getItem('att1'))||{}}catch(e){}
+const saveA=()=>{try{localStorage.setItem('att1',JSON.stringify(A))}catch(e){toast('Phone storage is full')}};
+const set=()=>(R&&R.set)||{},imgs=()=>(R&&R.img)||{},day=()=>A[U.date]=A[U.date]||{};
+const STAFF='Teachers & staff';
+function staff(){const a=[];(R.tch||[]).forEach(t=>{const n=String(t.n||'').trim();if(n)a.push({k:'s:t:'+n.toLowerCase(),n})});
+ try{((JSON.parse(localStorage.getItem('idc1'))||{}).x||[]).forEach(x=>a.push({k:'s:m:'+x.id,n:x.n}))}catch(e){}return a.sort((x,y)=>x.n.localeCompare(y.n))}
+const group=()=>U.g==STAFF?staff():(R.pupils||[]).filter(p=>p.cls==U.g).map(p=>({k:'p:'+p.id,n:p.name,i:p.id})).sort((x,y)=>x.n.localeCompare(y.n));
+function who(txt){const m=String(txt).split('|');if(m[0]!='SM1')return null;const clean=v=>String(v).replace(/\|/g,' ');
+ if(m[1]=='p'){const p=(R.pupils||[]).find(x=>clean(x.id)==m[2])||(m[3]&&(R.pupils||[]).find(x=>x.reg&&clean(x.reg)==m[3]));return p?{k:'p:'+p.id,n:p.name,i:p.id,sub:p.cls}:null}
+ if(m[1]=='s'){const s=staff().find(x=>clean(x.k.slice(2))==m[2]);return s?{k:s.k,n:s.n,sub:'Staff'}:null}return null}
+
+function unpaid(){const l=unpaidList();return{t:l.reduce((a,x)=>a+x.f,0),n:new Set(l.map(x=>x.k)).size}}
+function pending(){const G=group(),M=U.mode,src=M=='out'?(P[U.date]||{}):day();return G.filter(x=>src[x.k]&&!src[x.k].a&&phOf(x.k))}
+function unpaidCard(){const l=unpaidList();if(!l.length)return'';const t=l.reduce((a,x)=>a+x.f,0);
+ return`<div class="card"><h3>Unpaid late fees (${l.length})</h3><p class="mu a">Total ${money(t)}. Tap Paid when the parent pays at the office.</p>${l.slice(0,40).map(x=>`<div class="rw"><div class="nm">${esc(x.n)}<div class="mu">${esc(x.c)} · ${esc(x.d)}</div></div><div class="st">${money(x.f)}</div><button class="sm" onclick="markPaid('${esc(x.d)}',this.dataset.k)" data-k="${esc(x.k)}">Paid</button></div>`).join('')}${l.length>40?'<p class="mu">Showing the first 40.</p>':''}</div>`}
+function render(){
+ loadR();const s=set(),hd=`<header>${s.logo?`<img src="${s.logo}" alt="">`:''}<div><b>${esc(s.school||'Attendance')}</b><small>Attendance${syncBadge()?' · '+syncBadge():''}</small></div></header>`;
+ if(!R||!R.set||!(localStorage.getItem('res_adm')||localStorage.getItem('res_tch'))){$('#app').innerHTML=hd+'<main><div class="card empty"><h3>Log in first</h3><p class="mu">Open the Results app and log in with your access code. Then come back here.</p></div></main>';return}
+ const cs=Object.keys(R.cls||{}).concat(localStorage.getItem('res_adm')?[STAFF]:[]);
+ if(!cs.length){$('#app').innerHTML=hd+'<main><div class="card empty"><h3>No classes yet</h3><p class="mu">Add classes and pupils in the Results app first.</p></div></main>';return}
+ if(!cs.includes(U.g))U.g=cs[0];
+ const isS=U.g==STAFF,M=isS?'in':U.mode,G=group(),d=day(),pd=P[U.date]||{},np=G.filter(x=>d[x.k]).length,pk=G.filter(x=>pd[x.k]),lt=pk.filter(x=>pd[x.k].f),ltot=lt.reduce((a,x)=>a+pd[x.k].f,0),still=G.filter(x=>d[x.k]&&!pd[x.k]),un=unpaid(),pend=isS?[]:pending();
+ const rows=G.map((x,i)=>{let sx,cls='',rec;
+  if(M=='in'){rec=d[x.k];sx=rec?'✓ '+esc(rec.t):'Absent';cls=rec?' on':''}
+  else{rec=pd[x.k];if(rec){sx='✓ '+esc(rec.t);cls=' on'}else sx=d[x.k]?'At school':'Absent'}
+  const fee=(M=='out'&&rec&&rec.f)?`<div class="fee">${money(rec.f)} late · <button class="sm chip" onclick="event.stopPropagation();paid(${i})">${rec.p?'Paid ✓':'Unpaid'}</button></div>`:'';
+  const al=(!isS&&rec)?`<button class="sm" title="Alert parent" onclick="event.stopPropagation();rowAlert(${i})">${rec.a==2?'✓ SMS':(rec.a?'✓ ':rec.e?'⚠ ':Q.some(q=>q.ref==refOf(M,x.k))?'⏳ ':'')+'📲'}</button>`:'';
+  return `<div class="rw" onclick="tog(${i})">${x.i&&imgs()[x.i]?`<img class="av" src="${imgs()[x.i]}" alt="">`:'<span class="av"></span>'}<div class="nm">${esc(x.n)}</div><div class="st${cls}">${sx}${fee}</div>${al}</div>`}).join('')||'<p class="mu">Nobody here yet.</p>';
+ const late=(M=='out'&&U.date==today()&&nowMin()>toMin(C.close)&&!isS&&still.length)?still:[];
+ const f0=feeFor(nowMin());
+ const stillCard=late.length?`<div class="card"><h3>Still at school (${late.length})</h3><p class="mu a">Closing time was ${fmt12(C.close)}.${f0.f?' Late fee so far: '+money(f0.f)+'.':''} Tap 📲 to tell the parent.</p>${late.map(x=>`<div class="rw"><div class="nm">${esc(x.n)}</div><button class="sm" onclick="openSheet('wait',group()[${G.indexOf(x)}].k)">${(P[U.date+'~w']||{})[x.k]?'✓ ':''}📲 Alert</button></div>`).join('')}</div>`:'';
+ const ex=feeFor(toMin(C.close)+47);
+ const cfg=`<div class="card"><h3 onclick="U.cfg=!U.cfg;render()" style="cursor:pointer">⚙ Pickup &amp; late fee settings ${U.cfg?'▲':'▼'}</h3>${U.cfg?`<div class="cfg">
+  <label>Closing time<input type="time" value="${esc(C.close)}" onchange="C.close=this.value||'14:30';saveC();render()"></label>
+  <label>Grace (minutes, free)<input type="number" min="0" value="${esc(C.grace)}" onchange="C.grace=+this.value||0;saveC();render()"></label>
+  <label>Charge every (minutes)<input type="number" min="1" value="${esc(C.blk)}" onchange="C.blk=Math.max(1,+this.value||30);saveC();render()"></label>
+  <label>Fee for each period<input type="number" min="0" value="${esc(C.fee)}" onchange="C.fee=+this.value||0;saveC();render()"></label>
+  <label>Extra flat fee (optional)<input type="number" min="0" value="${esc(C.base)}" onchange="C.base=+this.value||0;saveC();render()"></label>
+  <label>Currency<input value="${esc(C.cur)}" onchange="C.cur=this.value||'₦';saveC();render()"></label>
+  <label>Phone country code<input value="${esc(C.cc)}" onchange="C.cc=String(this.value).replace(/\\D/g,'')||'234';saveC();render()"></label></div>
+  <p class="mu">Example: a parent who comes 47 minutes after closing (${fmt12(String(Math.floor((toMin(C.close)+47)/60))+':'+String((toMin(C.close)+47)%60))}) pays <b>${money(ex.f)}</b>.</p>`:`<p class="mu">Closing ${fmt12(C.close)} · ${C.grace} min grace · ${money(C.fee)} every ${C.blk} min after that</p>`}</div>`;
+ $('#app').innerHTML=hd+`<main><div class="card">${isS?'':`<div class="tabs"><button class="${M=='in'?'on':''}" onclick="U.mode='in';render()">☀ Arrival</button><button class="${M=='out'?'on':''}" onclick="U.mode='out';render()">🏠 Pickup</button></div>`}
+ <div class="row"><label>Date<input type="date" value="${U.date}" onchange="U.date=this.value||today();render();pull()"></label><label>Class<select onchange="U.g=this.value;render()">${cs.map(c=>`<option${c==U.g?' selected':''}>${esc(c)}</option>`).join('')}</select></label></div>
+ <div class="row"><button class="pri" id="cb" onclick="toggleCam()">${U.cam?'⏹ Stop scanning':'📷 Scan ID cards'}</button><label class="bt">📸 Take photo of a card<input type="file" accept="image/*" capture="environment" hidden onchange="photoScan(this)"></label></div>
+ <div id="cam"><video id="vid" playsinline muted></video></div><div id="res"></div>
+ ${M=='in'?`<div class="sum">${np} <span class="mu" style="font-size:15px;font-weight:600">of ${G.length} present</span></div>`:`<div class="sum">${pk.length} <span class="mu" style="font-size:15px;font-weight:600">picked up · ${still.length} still at school${lt.length?` · ${lt.length} late (${money(ltot)})`:''}</span></div>${un.t?`<p class="mu a">Unpaid late fees (all days): <b>${money(un.t)}</b> from ${un.n} pupil${un.n>1?'s':''}</p>`:''}`}
+ ${isS?'':`${SMS.on?`<label style="margin:10px 0 0"><input type="checkbox" style="width:auto;margin-right:6px" ${C.auto?'checked':''} onchange="C.auto=this.checked?1:0;saveC();render()">📡 Send SMS to parents automatically <span class="mu">(${SMS.left} left this month)</span></label><p class="mu" style="margin:2px 0 8px">Sent about 20 seconds after the scan, so you can undo a wrong one by tapping the name.</p>`:''}<div class="row"><button onclick="nextAlert()" ${pend.length?'':'disabled'}>📲 Alert next parent (${pend.length} left)</button></div>`}</div>
+ ${M=='out'?cfg:''}${stillCard}${M=='out'&&!isS?unpaidCard():''}
+ <div class="card"><h3>${esc(U.g)}</h3><p class="mu">${M=='in'?'Scanned cards are marked automatically. Tap a name to mark or unmark by hand.':'Scan the card when the child is collected. Late pickups get the fee worked out automatically.'}${isS?'':' Tap 📲 to alert the parent.'}</p>${rows}
+ <div class="row"><button onclick="csv()">⬇ Download this list (CSV)</button></div></div></main>`+sheetHtml();
+ if(U.cam)attach()}
+function tog(i){const x=group()[i];let y=scrollY;
+ if(U.mode=='out'&&U.g!=STAFF){if(U.date!=today())return toast('Pickup can only be recorded for today');const p=pday();
+  if(p[x.k]){if(p[x.k].f&&!confirm('Remove '+x.n+'’s pickup and late fee?'))return;delete p[x.k];dequeue('out',x.k)}else{const mn=nowMin(),f=feeFor(mn);p[x.k]={n:x.n,t:hhmm(),mn,m:f.m,f:f.f,p:0};saveP();enqueue('out',x.k)}saveP();sync('out',x.k)}
+ else{const d=day();if(d[x.k]){delete d[x.k];dequeue('in',x.k)}else{d[x.k]={t:hhmm(),n:x.n};saveA();enqueue('in',x.k)}saveA();sync('in',x.k)}
+ render();scrollTo(0,y)}
+function paid(i){const x=group()[i],r=pday()[x.k];if(r){r.p=r.p?0:1;saveP();sync('out',x.k);const y=scrollY;render();scrollTo(0,y)}}
+function csv(){const G=group(),d=day(),pd=P[U.date]||{},q=v=>'"'+String(v).replace(/"/g,'""')+'"',out=U.mode=='out'&&U.g!=STAFF,
+ rows=out?[['Name','Class','Date','Picked up','Minutes late','Late fee','Paid']].concat(G.map(x=>{const r=pd[x.k];return[x.n,U.g,U.date,r?r.t:'',r?r.m:'',r?r.f:'',r&&r.f?(r.p?'Yes':'No'):'']})):[['Name','Class','Date','Status','Time']].concat(G.map(x=>[x.n,U.g,U.date,d[x.k]?'Present':'Absent',d[x.k]?d[x.k].t:'']));
+ const b=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=((out?'Pickup_':'Attendance_')+U.g+'_'+U.date).replace(/[^\p{L}\p{N}-]+/gu,'_')+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+
+/* ---------- parent alerts ---------- */
+function sheetMsg(kind,k){const n=(pup(k)||{}).name||'Your child',cl=(pup(k)||{}).cls,S=sch();
+ if(kind=='in'){const r=day()[k]||{};return`Good day. ${r.n||n}${cl?' ('+cl+')':''} has arrived safely at ${S} and was signed in at ${r.t||hhmm()} on ${fdate()}.`}
+ if(kind=='out'){const r=pday()[k]||{};return r.f?`Good day. ${r.n||n} was picked up from ${S} at ${r.t}, ${r.m} minutes after closing time (${fmt12(C.close)}). A late pickup fee of ${money(r.f)} applies. Please pay at the school office. Thank you.`:`Good day. ${r.n||n} was picked up from ${S} at ${r.t} on ${fdate()}. Thank you.`}
+ const f=feeFor(nowMin());return`Good day. ${n} is still at ${S}. Closing time was ${fmt12(C.close)}.${f.f?' A late pickup fee of '+money(f.f)+' applies so far, and it increases by '+money(C.fee)+' every '+C.blk+' minutes.':''} Please come for ${n} as soon as possible.`}
+function sheetHtml(){if(!U.sh)return'';const{kind,k}=U.sh,ph=phOf(k),p=pup(k)||{};
+ return`<div id="sh" onclick="if(event.target==this){U.sh=null;render()}"><div class="box"><h3>Alert parent of ${esc(p.name||'pupil')}</h3>
+ ${ph?`<p class="mu">Sending to +${esc(ph)}. ${SMS.on?'“Send SMS now” sends the standard school message from the server. WhatsApp and Phone SMS use the text below, which you can edit.':'You can edit the message first.'}</p>`:`<p class="mu a">No parent phone number saved for this pupil. Add it in the Results app (open the pupil → Parent’s phone), then come back.</p>`}
+ <textarea id="smsg">${esc(sheetMsg(kind,k))}</textarea>
+ <div class="row">${SMS.on?`<button class="pri" ${ph?'':'disabled'} onclick="sendNow()">📡 Send SMS now</button>`:''}<button class="${SMS.on?'':'pri'}" ${ph?'':'disabled'} onclick="sendAlert('wa')">WhatsApp</button><button ${ph?'':'disabled'} onclick="sendAlert('sms')">Phone SMS</button><button onclick="U.sh=null;render()">Cancel</button></div></div></div>`}
+function openSheet(kind,k){U.sh={kind,k};if(U.cam){stop();U.cam=0}render()}
+function rowAlert(i){openSheet(U.mode=='out'&&U.g!=STAFF?'out':'in',group()[i].k)}
+function sendAlert(via){const{kind,k}=U.sh,ph=phOf(k),t=($('#smsg')||{}).value||'';if(!ph)return;
+ if(kind=='in'){const r=day()[k];if(r){r.a=1;saveA();sync('in',k)}}else if(kind=='out'){const r=pday()[k];if(r){r.a=1;saveP();sync('out',k)}}else{wday()[k]=1;saveP()}
+ U.sh=null;render();
+ const a=document.createElement('a');a.href=via=='wa'?'https://wa.me/'+ph+'?text='+encodeURIComponent(t):'sms:+'+ph+'?body='+encodeURIComponent(t);if(via=='wa'){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000)}
+function nextAlert(){const x=pending()[0];if(x)openSheet(U.mode=='out'?'out':'in',x.k)}
+
+/* ---------- camera scanning ---------- */
+let stream=null,det=null,tmr=0,last={t:'',at:0};
+const lib=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=()=>j(Error('Could not load the scanner (check internet)'));document.head.appendChild(s)});
+async function toggleCam(){if(U.cam){stop();U.cam=0;render();return}
+ try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Error('This browser cannot open the camera');
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  if('BarcodeDetector' in window){try{det=new BarcodeDetector({formats:['qr_code']})}catch(e){det=null}}
+  if(!det&&!window.jsQR)await lib('https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js');
+  U.cam=1;render()}catch(e){stop();U.cam=0;toast(e.name=='NotAllowedError'?'Allow camera access to scan':e.message)}}
+function attach(){const v=$('#vid');if(!v||!stream)return;$('#cam').style.display='block';v.srcObject=stream;v.play().catch(()=>{});clearInterval(tmr);const cv=document.createElement('canvas'),g=cv.getContext('2d',{willReadFrequently:true});
+ tmr=setInterval(async()=>{if(!v.videoWidth)return;let txt='';
+  try{if(det){const c=await det.detect(v);txt=c[0]?c[0].rawValue:''}else if(window.jsQR){const w=Math.min(640,v.videoWidth),h=Math.round(w*v.videoHeight/v.videoWidth);cv.width=w;cv.height=h;g.drawImage(v,0,0,w,h);const r=jsQR(g.getImageData(0,0,w,h).data,w,h);txt=r?r.data:''}}catch(e){}
+  if(txt)hit(txt)},250)}
+function stop(){clearInterval(tmr);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
+async function photoScan(inp){const f=inp.files[0];inp.value='';if(!f)return;toast('Reading card…');
+ try{const bm=await new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=()=>no(Error('Could not open the photo'));im.src=u});
+  let txt='';const tries=[1600,900];
+  for(const mx of tries){const k=Math.min(1,mx/Math.max(bm.width,bm.height)),cv=document.createElement('canvas');cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bm,0,0,cv.width,cv.height);
+   if('BarcodeDetector' in window){try{const c=await new BarcodeDetector({formats:['qr_code']}).detect(cv);if(c[0])txt=c[0].rawValue}catch(e){}}
+   if(!txt){if(!window.jsQR)await lib('https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js');const r=jsQR(g.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height);if(r)txt=r.data}
+   if(txt)break}
+  if(!txt){beep(0);say('bad','No QR code found. Move closer, keep the card flat, and try again');return}
+  last={t:'',at:0};hit(txt)}catch(e){toast(e.message)}}
+function say(c,m,kind,k){const e=$('#res');if(!e)return;e.className=c;e.textContent=m;
+ if(k&&kind){U.lk={kind,k};const b=document.createElement('button');b.className='sm';b.style.marginLeft='8px';b.textContent='📲 Alert parent';b.onclick=()=>openSheet(U.lk.kind,U.lk.k);e.appendChild(b)}}
+function beep(ok){try{navigator.vibrate&&navigator.vibrate(ok?60:[80,60,80]);const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=ok?880:300;g.gain.value=.15;o.connect(g);g.connect(a.destination);o.start();setTimeout(()=>{o.stop();a.close()},ok?120:260)}catch(e){}}
+function hit(txt){const n=Date.now();if(txt==last.t&&n-last.at<3000)return;last={t:txt,at:n};
+ const p=who(txt);if(!p){beep(0);say('bad','Not a card from this school');return}
+ const staffCard=p.k.slice(0,2)=='s:',out=U.mode=='out'&&!staffCard&&U.g!=STAFF,al=staffCard?null:p.k;
+ if(out){if(U.date!=today()){beep(0);say('bad','Pickup can only be recorded for today');return}
+  const d=pday();if(d[p.k]){beep(0);say('dup',p.n+' was already picked up at '+d[p.k].t);return}
+  const mn=nowMin(),f=feeFor(mn);d[p.k]={n:p.n,t:hhmm(),mn,m:f.m,f:f.f,p:0};saveP();enqueue('out',p.k);sync('out',p.k);beep(1);
+  say(f.f?'dup':'ok','✓ '+p.n+(p.sub?' · '+p.sub:'')+' picked up '+d[p.k].t+(f.f?' — LATE '+f.m+' min · fee '+money(f.f):''),'out',al);refreshLive();return}
+ const d=day();if(d[p.k]){beep(0);say('dup',p.n+' is already marked present ('+d[p.k].t+')','in',al);return}
+ d[p.k]={t:hhmm(),n:p.n};saveA();enqueue('in',p.k);sync('in',p.k);beep(1);say('ok','✓ '+p.n+(p.sub?' · '+p.sub:'')+' — present '+d[p.k].t,'in',al);refreshLive()}
+function refreshLive(){const keep=$('#res');render();const r=$('#res');if(keep&&r)r.replaceWith(keep)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&U.cam){stop();U.cam=0;render()}});
+loadR();migrate();render();smsInfo();flush();pull();setInterval(flush,5000);setInterval(()=>{if(!document.hidden&&!U.cam)pull()},20000);addEventListener('online',()=>{smsInfo();flush();pull()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+</script></body></html>

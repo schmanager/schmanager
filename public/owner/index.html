@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#111827"><title>Owner · Schools</title>
+<style>
+:root{--bg:#f3f4f6;--cd:#fff;--tx:#111827;--mu:#6b7280;--bd:#e5e7eb;--b:#15803D;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0f14;--cd:#151b23;--tx:#eef2f7;--mu:#9aa6b5;--bd:#26303c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px system-ui,sans-serif;padding:0 12px calc(40px + env(safe-area-inset-bottom))}
+header{padding:calc(14px + env(safe-area-inset-top)) 2px 10px;display:flex;justify-content:space-between;align-items:center}h1{font-size:20px;margin:0}
+main{max-width:720px;margin:0 auto}.card{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:0 0 12px}
+input,select{width:100%;font-size:16px;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin:4px 0 8px}
+button{font-size:15px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font-weight:600}
+button.pri{background:var(--b);border-color:var(--b);color:#fff}button.sm{min-height:38px;font-size:14px;padding:0 11px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 120px}.mu{color:var(--mu);font-size:13px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px}.ok{background:#dcfce7;color:#166534}.no{background:#fee2e2;color:#991b1b}.wn{background:#fef3c7;color:#92400e}
+.bar{height:6px;background:var(--bd);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--b)}
+.alert{background:#fef3c7;color:#92400e;border-radius:12px;padding:10px;margin:8px 0}
+pre{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px;font:13px ui-monospace,monospace;margin:8px 0}
+#t{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:99px;display:none;z-index:9}
+</style></head><body><main><div id="app"></div></main><div id="t"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let OC=sessionStorage.getItem('oc')||'',SC=[],NEW=null,BANK={},BIZ={};
+const toast=m=>{const t=$('#t');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};
+async function api(a,x){const r=await fetch('/.netlify/functions/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,code:OC,...x})});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Server error ('+r.status+')');return j}
+const link=s=>s.legacy?location.origin+'/':location.origin+'/s/'+s.sid;
+const left=s=>s.exp?Math.ceil((Date.parse(s.exp)+864e5-Date.now())/864e5):null;
+function pill(s){const d=left(s);if(s.status=='suspended')return '<span class="pill no">Suspended</span>';if(d!==null&&d<=0)return '<span class="pill no">Expired</span>';if(d!==null&&d<=14)return `<span class="pill wn">${d} day${d==1?'':'s'} left</span>`;return '<span class="pill ok">Active</span>'}
+const welcome=(s,code)=>`Welcome to ${s.name} on School Manager.\nOpen: ${link(s)}\nSchool ID: ${s.sid}\nAdmin access code: ${code}\nLog in with the admin code in Results, then set up your school details, classes and teachers.\nRenew online anytime: ${location.origin}/pay/\nPrivacy: ${location.origin}/privacy/  Terms: ${location.origin}/terms/\nBy using the app your school agrees to these.`;
+async function load(){try{const j=await api('sa_list',{});SC=j.schools;BANK=j.bank||{};BIZ=j.biz||{};sessionStorage.setItem('oc',OC)}catch(e){OC='';sessionStorage.removeItem('oc');toast(e.message)}draw()}
+function login(){OC=$('#oc').value.trim();if(OC)load()}
+function draw(){
+ if(!OC){$('#app').innerHTML=`<header><h1>Owner</h1></header><div class="card"><input id="oc" type="password" placeholder="Owner code" onkeydown="if(event.key=='Enter')login()"><button class="pri" style="width:100%" onclick="login()">Log in</button></div>`;return}
+ const n=SC.filter(s=>s.status!='suspended'&&(left(s)===null||left(s)>0)).length;
+ $('#app').innerHTML=`<header><h1>Schools (${SC.length})</h1><button class="sm" onclick="OC='';sessionStorage.removeItem('oc');draw()">Log out</button></header><p class="mu" style="margin:0 2px 10px">${n} active · AI use is counted per calendar month</p>
+ ${NEW?`<div class="card" style="border-color:var(--b)"><b>Send this to the school (shown once)</b><pre id="wm">${esc(NEW)}</pre><div class="row"><button class="pri" onclick="cp(NEW)">Copy</button><button onclick="open('https://wa.me/?text='+encodeURIComponent(NEW))">WhatsApp</button><button onclick="NEW=null;draw()">Done</button></div></div>`:''}
+ <div class="card"><b>Your business details</b><p class="mu" style="margin:2px 0 6px">Shown in the Privacy Policy and Terms pages.</p><input id="zn" placeholder="Business name" value="${esc(BIZ.name||'')}"><input id="ze" type="email" placeholder="Contact email" value="${esc(BIZ.email||'')}"><input id="zp" placeholder="Phone / WhatsApp" value="${esc(BIZ.phone||'')}"><input id="zd" placeholder="Address (optional)" value="${esc(BIZ.address||'')}"><button style="width:100%" onclick="sbiz()">Save business details</button></div>
+ <div class="card"><b>Bank account for transfers</b><p class="mu" style="margin:2px 0 6px">Schools see this on their Subscription tab.</p><input id="bn" placeholder="Bank name" value="${esc(BANK.name||'')}"><input id="bo" inputmode="numeric" placeholder="Account number" value="${esc(BANK.no||'')}"><input id="ba" placeholder="Account name" value="${esc(BANK.acct||'')}"><button style="width:100%" onclick="sbank()">Save bank details</button></div>
+ <div class="card"><b>Add a school</b><input id="nn" placeholder="School name"><div class="row"><select id="nd"><option value="14">14-day trial</option><option value="30" selected>30-day trial</option><option value="90">90 days</option><option value="365">1 year</option></select><input id="na" type="number" inputmode="numeric" value="300" placeholder="AI plans / month"></div><input id="np" type="number" inputmode="numeric" placeholder="Price per term in ₦ (needed for online payment)"><button class="pri" style="width:100%" onclick="add()">Create school</button></div>
+ ${SC.map(s=>`<div class="card"><div class="row" style="align-items:center"><div style="flex:3 1 160px"><b>${esc(s.name)}</b><div class="mu">ID: ${esc(s.sid)}${s.legacy?' · original school':''}</div></div><div style="flex:1 1 90px;text-align:right">${pill(s)}</div></div>
+ ${s.claim?`<div class="alert">💰 Says they paid ₦${Number(s.claim.amount).toLocaleString()} (${s.claim.plan=='year'?'full year':'1 term'})${s.claim.sender?' · from '+esc(s.claim.sender):''}<div class="row" style="margin-top:8px"><button class="sm pri" onclick="clm('${s.sid}',1)">✔ Money received</button><button class="sm" onclick="clm('${s.sid}',0)">✖ Not received</button></div></div>`:''}
+ <div class="mu">${s.exp?'Paid until '+esc(s.exp):'No expiry'}</div>
+ <div class="mu">Price: ${s.price?'₦'+Number(s.price).toLocaleString()+' / term':'not set'}${s.lastPaid?' · Last paid '+new Date(s.lastPaid.at).toLocaleDateString('en-GB')+' (₦'+Number(s.lastPaid.amt).toLocaleString()+')':''}</div>
+ <div class="mu">AI lesson plans this month: ${s.aiUsed} / ${s.legacy&&s.aiLimit>=100000?'unlimited':s.aiLimit}</div><div class="bar"><i style="width:${Math.min(100,s.aiLimit?100*s.aiUsed/s.aiLimit:0)}%"></i></div><div class="mu">SMS alerts this month: ${s.smsUsed||0} / ${s.smsLimit||0}${s.smsLimit?'':' (off)'}</div>
+ <div class="row"><button class="sm" onclick="cp('${link(s)}')">Copy link</button><button class="sm" onclick="ext('${s.sid}',90)">+3 months</button><button class="sm" onclick="ext('${s.sid}',365)">+1 year</button>
+ <button class="sm" onclick="upd('${s.sid}',{status:'${s.status=='suspended'?'active':'suspended'}'})">${s.status=='suspended'?'Reactivate':'Suspend'}</button><button class="sm" onclick="bkp('${s.sid}')">Backup</button><button class="sm" onclick="prc('${s.sid}',${s.price||0})">Price</button>${s.legacy?'':`<button class="sm" style="color:#dc2626" onclick="del('${s.sid}')">Delete</button>`}<button class="sm" onclick="lim('${s.sid}',${s.aiLimit})">AI limit</button><button class="sm" onclick="sml('${s.sid}',${s.smsLimit||0})">SMS limit</button>${s.legacy?'':`<button class="sm" onclick="rst('${s.sid}')">New admin code</button>`}</div></div>`).join('')}`}
+const cp=t=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied'),()=>toast('Copy failed'))};
+async function add(){const name=$('#nn').value.trim();if(!name)return toast('Enter the school name');try{const j=await api('sa_create',{name,days:$('#nd').value,aiLimit:$('#na').value,price:$('#np').value});await load();const s=SC.find(x=>x.sid==j.sid);NEW=welcome(s,j.adminCode);draw();scrollTo(0,0)}catch(e){toast(e.message)}}
+async function upd(sid,x){try{await api('sa_update',{sid,...x});await load();toast('Saved')}catch(e){toast(e.message)}}
+const ext=(sid,d)=>upd(sid,{extendDays:d});
+function sml(sid,cur){const v=prompt('Parent SMS alerts allowed per month for this school (0 = off)',cur);if(v!==null&&v.trim()!==''&&!isNaN(v))upd(sid,{smsLimit:Number(v)})}
+function lim(sid,cur){const v=prompt('AI lesson plans allowed per month for this school',cur);if(v!==null&&v.trim()!==''&&!isNaN(v))upd(sid,{aiLimit:Number(v)})}
+async function sbiz(){try{await api('sa_biz',{biz:{name:$('#zn').value,email:$('#ze').value,phone:$('#zp').value,address:$('#zd').value}});toast('Business details saved');load()}catch(e){toast(e.message)}}
+async function dlBackup(call,sid,name){const k=await call({op:'keys'}),data={};let left=k.keys.slice();
+ while(left.length){const j=await call({op:'get',keys:left.slice(0,40)});Object.assign(data,j.items);const got=new Set([...Object.keys(j.items),...(j.miss||[])]);left=left.filter(x=>!got.has(x));toast('Backing up… '+Object.keys(data).length+' / '+k.keys.length);if(!got.size)break}
+ const blob=new Blob([JSON.stringify({app:'school-manager',school:{sid,name},exported:new Date().toISOString(),data})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-'+sid+'-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();toast('Backup downloaded ('+Object.keys(data).length+' items)')}
+async function bkp(sid){const s=SC.find(x=>x.sid==sid);try{await dlBackup(x=>api('sa_bk',{sid,...x}),sid,s?s.name:sid)}catch(e){toast(e.message)}}
+async function del(sid){const s=SC.find(x=>x.sid==sid);if(!s)return;if(confirm('Download a backup of '+s.name+' first? (Recommended)'))await bkp(sid);const t=prompt('This permanently deletes '+s.name+' and ALL its data. Type the school name to confirm:');if(t===null)return;try{await api('sa_delete',{sid,confirm:t});await load();toast('School deleted')}catch(e){toast(e.message)}}
+async function sbank(){try{await api('sa_bank',{bank:{name:$('#bn').value,no:$('#bo').value,acct:$('#ba').value}});toast('Bank details saved');load()}catch(e){toast(e.message)}}
+async function clm(sid,ok){if(!confirm(ok?'Confirm you received this money? The subscription will be extended.':'Mark as not received?'))return;try{await api('sa_claim',{sid,ok});await load();toast(ok?'Subscription extended':'Cleared')}catch(e){toast(e.message)}}
+function prc(sid,cur){const v=prompt('Price per term in naira (the full year is charged as 3 terms)',cur||'');if(v!==null&&v.trim()!==''&&!isNaN(v))upd(sid,{price:Number(v)})}
+async function rst(sid){if(!confirm('Make a new admin code? The old code stops working immediately.'))return;try{const j=await api('sa_reset',{sid});const s=SC.find(x=>x.sid==sid);NEW=welcome(s,j.adminCode);draw();scrollTo(0,0)}catch(e){toast(e.message)}}
+OC?load():draw();
+</script></body></html>

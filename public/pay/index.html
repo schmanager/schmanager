@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#15803D"><title>Subscription</title>
+<style>
+:root{--bg:#f3f8f4;--cd:#fff;--tx:#14231a;--mu:#5b6f61;--bd:#dbe8de;--b:#15803D;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a14;--cd:#17261d;--tx:#ecf5ee;--mu:#9bb3a2;--bd:#26382d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px system-ui,sans-serif;padding:calc(16px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom))}
+main{max-width:480px;margin:0 auto}h2{margin:0 0 4px}.card{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+input{width:100%;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin:4px 0 8px}
+button{width:100%;font-size:16px;min-height:48px;border-radius:12px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font-weight:700}button.pri{background:var(--b);border-color:var(--b);color:#fff}
+.mu{color:var(--mu);font-size:14px}.pl{display:flex;justify-content:space-between;align-items:center;border:2px solid var(--bd);border-radius:14px;padding:12px;margin:8px 0;cursor:pointer}.pl.on{border-color:var(--b);background:rgba(21,128,61,.08)}
+.er{color:#dc2626;margin:8px 0}.ok{background:#dcfce7;color:#14532d;border-radius:12px;padding:12px;margin-bottom:12px;font-weight:600}
+.bk{background:var(--bg);border-radius:12px;padding:8px 12px;margin:8px 0}.bk>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}.bk b{word-break:break-all}.cp{width:auto;min-height:34px;padding:0 12px;font-size:13px}.wt{background:#fef3c7;color:#92400e;border-radius:12px;padding:12px;margin-bottom:12px;font-weight:600}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}.g{background:#dcfce7;color:#166534}.r{background:#fee2e2;color:#991b1b}.y{background:#fef3c7;color:#92400e}
+</style></head><body><main><div id="app"></div></main>
+<script>
+function cleanSid(v){v=String(v||'').toLowerCase().replace(/[^a-z0-9-]/g,'');return v==='default'?'':v}
+function SID(){return localStorage.getItem('res_sid')||''}
+function setSchool(q){q=cleanSid(q);if(q===SID())return true;try{var n=JSON.parse(localStorage.getItem('res_q')||'[]').length;if(n&&!confirm('Some scores on this phone have not been sent yet and will be lost if you switch school. Continue?'))return false;
+ ['res1','res_adm','res_tch','res_q','res_imgq','res_imgq0','res_mig','att1','idc1','bill1','bill1u'].forEach(function(k){localStorage.removeItem(k)});
+ Object.keys(localStorage).filter(function(k){return k.indexOf('lp2:')==0}).forEach(function(k){localStorage.removeItem(k)});
+ if(q)localStorage.setItem('res_sid',q);else localStorage.removeItem('res_sid')}catch(e){}return true}
+(function(){try{var q=new URLSearchParams(location.search).get('s');if(q){setSchool(q);history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}})();
+
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),N=n=>'₦'+Number(n).toLocaleString('en-NG');
+const qs=new URLSearchParams(location.search),REF=qs.get('reference')||qs.get('trxref')||'';
+let CODEV=localStorage.getItem('res_adm')||'',INFO=null,ERR='',MSG='',DONE=null,PLAN='term',BUSY=0;
+async function api(a,x){const r=await fetch('/.netlify/functions/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,s:SID(),code:CODEV,...x})});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(j.error||'Server error ('+r.status+')'),{st:r.status});return j}
+async function verify(){for(let i=0;i<6;i++){const j=await api('pay_check',{ref:REF});if(j.ok){DONE=j;return}if(!j.pending){ERR=j.error||'Payment not confirmed';return}await new Promise(r=>setTimeout(r,2500))}ERR='Payment not confirmed yet. If your money was taken, it will be added automatically within a few minutes.'}
+async function init(){if(!CODEV)return draw();BUSY=1;draw();try{if(REF){await verify();history.replaceState(null,'',location.pathname)}INFO=await api('pay_info',{})}catch(e){ERR=e.message;if(e.st==401)CODEV=''}BUSY=0;draw()}
+function go(){const s=$('#sid').value,c=$('#ac').value.trim();if(!c)return;if(!setSchool(s))return;CODEV=c;ERR='';init()}
+const cp=t=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{MSG='Copied';draw();setTimeout(()=>{MSG='';draw()},1200)},()=>{})};
+async function claim(){const sd=$('#sn')?$('#sn').value.trim():'';BUSY=1;ERR='';draw();try{await api('pay_claim',{plan:PLAN,sender:sd});INFO=await api('pay_info',{});MSG=''}catch(e){ERR=e.message}BUSY=0;draw()}
+const lib=u=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+let WT=0,WL='';
+async function watch(ref){if(WL===ref)return;WL=ref;let n=0;const tick=async()=>{if(DONE||n++>100)return;try{const j=await api('pay_check',{ref});if(j.ok){DONE=j;INFO=await api('pay_info',{});BUSY=0;draw();return}}catch(e){}WT=setTimeout(tick,3000)};tick()}
+async function pay(){const em=$('#em').value.trim();localStorage.setItem('pay_email',em);BUSY=1;ERR='';DONE=null;draw();
+ try{const j=await api('pay_init',{email:em,plan:PLAN});
+  if(!window.PaystackPop){try{await lib('https://js.paystack.co/v2/inline.js')}catch(e){}}
+  if(window.PaystackPop&&j.access){try{new PaystackPop().resumeTransaction(j.access,{onSuccess:function(){watch(j.ref)},onCancel:function(){BUSY=0;draw()}});BUSY=0;draw();watch(j.ref);return}catch(e){}}
+  location.href=j.url;return}catch(e){ERR=e.message}BUSY=0;draw()}
+let BKM='';
+async function bkDown(){BKM='Preparing…';draw();try{const k=await api('bk',{op:'keys'}),data={};let left=k.keys.slice();
+ while(left.length){const j=await api('bk',{op:'get',keys:left.slice(0,40)});Object.assign(data,j.items);const got=new Set([...Object.keys(j.items),...(j.miss||[])]);left=left.filter(x=>!got.has(x));BKM='Backing up… '+Object.keys(data).length+' / '+k.keys.length;draw();if(!got.size)break}
+ const blob=new Blob([JSON.stringify({app:'school-manager',school:{sid:SID()||'default',name:k.name},exported:new Date().toISOString(),data})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='school-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();BKM='Backup downloaded ✓'}catch(e){BKM=e.message}draw()}
+const dataCard=()=>`<div class="card"><b>Your school's data</b><p class="mu" style="margin:4px 0 8px">Download a copy of all your school's records as one file. Keep it somewhere safe, like Google Drive.</p><button onclick="bkDown()">⬇ Download backup</button>${BKM?`<p class="mu">${esc(BKM)}</p>`:''}<p class="mu"><a href="/privacy/" target="_blank">Privacy Policy</a> · <a href="/terms/" target="_blank">Terms of Service</a></p></div>`;
+function draw(){let h='';
+ if(!CODEV)h=`<div class="card"><h2>Renew subscription</h2><p class="mu">Log in with your school's admin code.</p><input id="sid" autocapitalize="none" placeholder="School ID" value="${esc(SID())}"><input id="ac" type="password" placeholder="Admin access code"><button class="pri" onclick="go()">Continue</button>${ERR?`<p class="er">${esc(ERR)}</p>`:''}</div>`;
+ else if(BUSY&&!INFO)h='<div class="card"><p>Please wait…</p></div>';
+ else if(!INFO)h=`<div class="card"><p class="er">${esc(ERR||'Could not load')}</p><button onclick="CODEV='';ERR='';draw()">Back</button></div>`;
+ else{const d=INFO.exp?Math.ceil((Date.parse(INFO.exp)+864e5-Date.now())/864e5):null,st=d===null?'<span class="pill g">No expiry</span>':d<=0?'<span class="pill r">Expired</span>':d<=14?`<span class="pill y">${d} day${d==1?'':'s'} left</span>`:'<span class="pill g">Active</span>',cl=INFO.claim,pl=INFO.plans.find(p=>p.id==PLAN),bk=INFO.bank||{};
+  h=`${DONE?`<div class="ok">✅ Payment received. Paid until ${esc(DONE.exp)}.</div>`:''}<div class="card"><h2>${esc(INFO.name)}</h2><div>${st} <span class="mu">${INFO.exp?'Paid until '+esc(INFO.exp):''}</span></div></div>`;
+  if(cl)h+=`<div class="wt">⏳ We are confirming your transfer of ${N(cl.amount)} (${cl.plan=='year'?'full year':'1 term'}). Your subscription will be renewed as soon as the payment is confirmed.</div>`;
+  if(!INFO.transfer&&!INFO.enabled)h+=`<div class="card"><p>Online payment is not set up for this school yet. Please contact support to renew.</p></div>`;
+  else{
+   h+=`<div class="card"><b>Choose a plan</b>${INFO.plans.map(p=>`<div class="pl${PLAN==p.id?' on':''}" onclick="PLAN='${p.id}';draw()"><span>${esc(p.label)}</span><b>${N(p.amount)}</b></div>`).join('')}</div>`;
+   if(INFO.transfer&&!cl)h+=`<div class="card"><b>Pay by bank transfer</b><div class="bk"><div><span class="mu">Bank</span><b>${esc(bk.name)}</b></div><div><span class="mu">Account number</span><span><b>${esc(bk.no)}</b> <button class="cp" data-v="${esc(bk.no)}" onclick="cp(this.dataset.v)">Copy</button></span></div><div><span class="mu">Account name</span><b>${esc(bk.acct)}</b></div><div><span class="mu">Amount</span><b>${N(pl.amount)}</b></div><div><span class="mu">Narration</span><b>${esc(INFO.sid||INFO.name)}</b></div></div><p class="mu" style="margin:4px 0 8px">Transfer the exact amount, then tap the button below.${MSG?' ✓ '+esc(MSG):''}</p><input id="sn" placeholder="Name of the person who paid (optional)"><button class="pri" ${BUSY?'disabled':''} onclick="claim()">${BUSY?'Sending…':'I have paid'}</button></div>`;
+   if(INFO.enabled)h+=`<div class="card"><b>${INFO.transfer?'Or pay online':'Pay online'}</b><input id="em" type="email" inputmode="email" placeholder="Email for your receipt" value="${esc(localStorage.getItem('pay_email')||'')}"><button class="${INFO.transfer?'':'pri'}" ${BUSY?'disabled':''} onclick="pay()">${BUSY?'Opening Paystack…':'Pay '+N(pl.amount)+' with Paystack'}</button></div>`}
+  h+=`${dataCard()}${ERR?`<p class="er">${esc(ERR)}</p>`:''}<button onclick="if(parent!==window)parent.location.hash='#results';else location.href='/'">← Back to the app</button>`}
+ $('#app').innerHTML=h}
+init();
+</script></body></html>

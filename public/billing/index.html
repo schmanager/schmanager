@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="School Billing">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>School Billing</title>
+<meta name="description" content="Term bills, receipts and payment tracking for schools">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f5f6f8;--cd:#fff;--tx:#1b1f24;--mu:#667085;--bd:#e2e5ea;--ac:#0f766e;--on:#fff;--dn:#b42318;--ok:#067647;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101418;--cd:#1a2026;--tx:#eef1f4;--mu:#98a2b3;--bd:#2c343c;--ac:#2dd4bf;--on:#04201c;--dn:#f97066;--ok:#47cd89;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101418;--cd:#1a2026;--tx:#eef1f4;--mu:#98a2b3;--bd:#2c343c;--ac:#2dd4bf;--on:#04201c;--dn:#f97066;--ok:#47cd89;color-scheme:dark}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:14px 16px 2px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;max-width:900px;margin:auto}
+nav{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;max-width:900px;margin:auto}
+main{padding:4px 12px 48px;max-width:900px;margin:auto}
+button,input,select,textarea{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:9px 11px}
+button{cursor:pointer;white-space:nowrap}
+button.pri,nav button.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+label{display:block;margin:8px 0;color:var(--mu);font-size:13px}label input{width:100%;display:block;margin-top:3px}
+textarea{width:100%}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.row input,.row select{flex:1;min-width:110px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:8px 0}
+.card h3{margin:0 0 6px;font-size:15px}
+.li{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--bd)}
+.li>div:first-child{flex:1;min-width:140px}
+small,.mu{color:var(--mu);display:block;font-size:13px}
+.r{text-align:right}.ok{color:var(--ok)!important}.dn{color:var(--dn)!important}
+.ac{display:flex;gap:6px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kp .card{margin:0}.kp b{font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+#m{display:none;position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:9;padding:8px 12px 28px}
+#m>.row{max-width:620px;margin:8px auto}
+#m>.card{max-width:620px;margin:8px auto}
+.doc{background:#fff;color:#111;max-width:620px;margin:10px auto;padding:22px;border:1px solid #ccc;border-radius:6px}
+.doc small{color:#555}
+.doc table{width:100%;border-collapse:collapse;margin:10px 0}.doc td{padding:6px 4px;border-bottom:1px solid #ddd}
+.doc .t td{font-weight:700;border-top:2px solid #111}
+.doc .hd{text-align:center}.doc h2{margin:8px 0;font-size:17px;letter-spacing:1px}
+.doc .meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}
+.sg{margin-top:28px;display:flex;justify-content:space-between;font-size:12px;color:#555}
+#t{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 14px;border-radius:8px;opacity:0;transition:opacity .2s;z-index:20;pointer-events:none}
+@media print{body>#app,.noprint{display:none!important}#m{position:static;display:block!important;background:#fff;padding:0}.doc{border:0;margin:0 auto;page-break-after:always;max-width:none}}
+.doc{--b:#0f766e;--tn:rgba(15,118,110,.09);padding:0;overflow:hidden;border:1px solid #d9dde3;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08);font-size:14px}
+.doc .band{background:var(--b);color:#fff;padding:18px 20px;display:flex;align-items:center;gap:14px}
+.doc .band img{height:60px;max-width:110px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}
+.doc .band b{font-size:19px;display:block;line-height:1.25}
+.doc .band small{color:rgba(255,255,255,.88)}
+.doc .ttl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 20px 4px}
+.doc .ttl h2{margin:0;font-size:15px;letter-spacing:2px;color:var(--b)}
+.doc .ttl span{font-size:12px;color:#555}
+.doc .info{margin:8px 20px;padding:12px 14px;background:var(--tn);border-radius:10px;display:flex;flex-wrap:wrap;gap:10px 14px}
+.doc .info>div{flex:1 1 40%}
+.doc .info small{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:#666}
+.doc .info b{font-size:14px;display:block}
+.doc table{margin:8px 20px;width:calc(100% - 40px)}
+.doc td{padding:9px 6px;border-bottom:1px solid #eceff3}
+.doc .sub td{font-weight:700;border-top:2px solid #cfd4db}
+.doc .gt td{background:var(--b);color:#fff;font-size:16px;font-weight:700;border:0}
+.doc .amt{text-align:center;padding:14px;margin:10px 20px;border:2px dashed var(--b);border-radius:12px}
+.doc .amt small{text-transform:uppercase;letter-spacing:.6px}
+.doc .amt b{font-size:30px;color:var(--b);display:block}
+.doc .ft{background:#f4f6f8;color:#666;text-align:center;font-size:12px;padding:12px;margin-top:12px}
+.doc,.doc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.lbox{display:flex!important;align-items:center;gap:12px;border:2px dashed var(--bd);border-radius:12px;padding:12px;cursor:pointer;color:var(--tx)!important;font-size:15px!important;margin:8px 0}
+.lbox img{height:56px;max-width:100px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}
+.lbox input{display:none!important}
+@media print{.doc{box-shadow:none;border-radius:0}}
+#lg{display:none;position:fixed;inset:0;z-index:30;background:var(--bg);align-items:center;justify-content:center;padding:16px}#lg .card{width:100%;max-width:380px}
+</style></head>
+<body>
+<div id="app"></div><div id="m"></div><div id="t"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=null;
+try{S=JSON.parse(localStorage.getItem('bill1'))}catch(e){}
+S=S||{set:{school:'Your School Name',addr:'',phone:'',term:'First Term',session:'2026/2027',cur:'₦'},cls:{},pupils:[],pays:[],rc:1,tab:'bills'};
+const lsave=()=>{try{localStorage.setItem('bill1',JSON.stringify(S))}catch(e){}};
+const save=()=>{S.at=Date.now();lsave();if(window.SYNC)SYNC()};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const num=v=>parseFloat(String(v).replace(/[^0-9.\-]/g,''))||0;
+const M=n=>S.set.cur+Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const tk=()=>S.set.session+'|'+S.set.term;
+const base=p=>((S.cls[p.cls]||{})[p.st]||[]);
+const items=p=>{const b=base(p).filter(i=>!i.o||(p.opt||[]).includes(i.n)),s=b.reduce((a,i)=>a+i.a,0);return b.concat((p.disc||[]).map(d=>({n:d.n,a:-(d.pct?Math.round(s*d.pct)/100:d.a)})))};
+const fee=p=>items(p).reduce((a,i)=>a+i.a,0)+(p.prev||0);
+const paid=p=>S.pays.filter(x=>x.pid===p.id&&x.tk===tk()&&!x.v).reduce((a,x)=>a+x.a,0);
+const bal=p=>fee(p)-paid(p);
+const fd=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+function toast(t){const e=$('#t');e.textContent=t;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,2200)}
+function modal(h,pr,sh){SH=sh||null;$('#m').innerHTML=`<div class="noprint row"><button onclick="closeM()">✕ Close</button>${pr?'<button onclick="window.print()">🖨 Print</button>':''}${sh?'<button class="pri" onclick="shareDoc()">📤 Share '+(String(sh.n).startsWith('Bill')?'invoice':'receipt')+'</button>':''}</div>${h}<div id="sx" class="noprint"></div>`;$('#m').style.display='block';$('#m').scrollTop=0}
+function closeM(){$('#m').style.display='none';$('#m').innerHTML=''}
+function sure(b,f){if(b.dataset.s)return f();b.dataset.s=1;b.dataset.t=b.textContent;b.textContent='Tap again to confirm';setTimeout(()=>{delete b.dataset.s;b.textContent=b.dataset.t},3000)}
+function go(t){S.tab=t;lsave();render()}
+function render(){
+ const T=[['bills','Bills'],['pupils','Pupils'],['fees','Fees'],['rec','Receipts'],['rep','Reports'],['set','Settings']];
+ const V={bills:vBills,pupils:vPupils,fees:vFees,rec:vRec,rep:vRep,set:vSet};
+ $('#app').innerHTML=`<header><b>${esc(S.set.school)}</b><small>${esc(S.set.term)} · ${esc(S.set.session)}</small></header><nav>${T.map(t=>`<button class="${S.tab==t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}</nav><main>${S.tab=='bills'&&!S.set.logo?`<div class="card"><h3>Add your school logo</h3>${logoUI()}</div>`:''}${(V[S.tab]||vBills)()}</main>`}
+
+/* ---------- pupils & bills ---------- */
+function filt(){const q=(S.q||'').toLowerCase();return S.pupils.filter(p=>(!S.bc||p.cls==S.bc)&&(!q||p.name.toLowerCase().includes(q)))}
+function rows(){const L=filt();
+ return L.length?L.map(p=>{const b=bal(p),ok=b<=0&&fee(p)>0;
+ return `<div class="li"><div><b>${esc(p.name)}</b><small>${esc(p.cls)} · ${p.st=='new'?'New':'Returning'}${items(p).length?'':' · ⚠ no fees set for this class'}</small></div><div class="r"><b>${M(fee(p))}</b><small class="${ok?'ok':'dn'}">${ok?'Paid ✓':'Owes '+M(b)}</small></div><div class="ac"><button onclick="showBill('${p.id}')">Bill</button><button class="pri" onclick="payF('${p.id}')">Pay</button>${S.tab=='pupils'?`<button onclick="phF('${p.id}')">📞</button><button onclick="sure(this,()=>delP('${p.id}'))">✕</button>`:''}</div></div>`}).join(''):'<p class="mu">No pupils to show.</p>'}
+function vList(){const cs=[...new Set(S.pupils.map(p=>p.cls))];
+ return `<div class="row"><input placeholder="Search pupil…" value="${esc(S.q||'')}" oninput="S.q=this.value;$('#pl').innerHTML=rows()"><select onchange="S.bc=this.value;render()"><option value="">All classes</option>${cs.map(c=>`<option ${c==S.bc?'selected':''}>${esc(c)}</option>`).join('')}</select></div><div class="card" id="pl">${rows()}</div>`}
+function vBills(){
+ if(!S.pupils.length)return `<div class="card"><h3>Welcome 👋 Three quick steps</h3><p>1. <b>Fees</b> tab: add each class and its fee items (separately for new and returning pupils), or upload them.<br>2. <b>Pupils</b> tab: add pupils or upload the class list.<br>3. Come back here to tap <b>Bill</b> or <b>Pay</b> for any pupil.</p><button class="pri" onclick="go('fees')">Start with fees</button></div>`;
+ const L=filt(),b=L.reduce((a,p)=>a+fee(p),0),c=L.reduce((a,p)=>a+paid(p),0);
+ return `<div class="kp"><div class="card"><small>Billed</small><b>${M(b)}</b></div><div class="card"><small>Collected</small><b class="ok">${M(c)}</b></div><div class="card"><small>Outstanding</small><b class="dn">${M(b-c)}</b></div></div><div class="row"><button onclick="modal(filt().map(billH).join(''),1)">🖨 Print all bills shown (${L.length})</button></div>${vList()}`}
+function vPupils(){
+ return `<div class="card"><h3>Add a pupil</h3><div class="row"><input id="pn" placeholder="Pupil’s full name"><input id="pc" list="cl" placeholder="Class"><select id="ps"><option value="new">New pupil</option><option value="ret">Returning pupil</option></select><input id="pv" type="number" placeholder="Previous balance (optional)"><input id="pph" type="tel" placeholder="Parent’s phone (optional)"></div><datalist id="cl">${Object.keys(S.cls).map(c=>`<option>${esc(c)}`).join('')}</datalist><div class="row"><button class="pri" onclick="addP()">Add pupil</button><button onclick="imp('p')">⬆ Upload pupil list</button></div></div>${vList()}`}
+function addP(){const n=$('#pn').value.trim(),c=$('#pc').value.trim();if(!n||!c)return toast('Enter name and class');
+ S.pupils.push({id:uid(),name:n,cls:c,st:$('#ps').value,prev:num($('#pv').value),ph:$('#pph').value.trim()});if(!S.cls[c])S.cls[c]={new:[],ret:[]};save();render();toast('Pupil added')}
+function delP(id){S.pupils=S.pupils.filter(p=>p.id!=id);save();render()}
+
+/* ---------- fees ---------- */
+function vFees(){const cs=Object.keys(S.cls);if(!S.fc||!S.cls[S.fc])S.fc=cs[0];const c=S.cls[S.fc];
+ let h=`<div class="card"><div class="row"><input id="nc" placeholder="New class, e.g. Primary 1"><button class="pri" onclick="addC()">Add class</button><button onclick="imp('f')">⬆ Upload fees</button></div></div>`;
+ if(!c)return h+`<p class="mu">Add your first class above, or upload a fee list.</p>`;
+ h+=`<div class="row"><select onchange="S.fc=this.value;render()">${cs.map(k=>`<option ${k==S.fc?'selected':''}>${esc(k)}</option>`).join('')}</select><button onclick="sure(this,()=>delC())">Delete class</button></div><div class="two">`;
+ for(const t of['new','ret'])h+=`<div class="card"><h3>${t=='new'?'New pupils':'Returning pupils'}</h3>${c[t].map((i,x)=>`<div class="row"><input value="${esc(i.n)}" onchange="setI('${t}',${x},'n',this.value)"><input type="number" value="${i.a}" onchange="setI('${t}',${x},'a',this.value)"><button onclick="rmI('${t}',${x})">✕</button></div>`).join('')}<div class="row"><input id="n_${t}" placeholder="Item, e.g. Tuition"><input id="a_${t}" type="number" placeholder="Amount"><button class="pri" onclick="addI('${t}')">+</button></div><b>Total: ${M(c[t].reduce((a,i)=>a+i.a,0))}</b></div>`;
+ return h+'</div>'}
+function addC(){const n=$('#nc').value.trim();if(!n)return;if(!S.cls[n])S.cls[n]={new:[],ret:[]};S.fc=n;save();render()}
+function delC(){delete S.cls[S.fc];S.fc=null;save();render()}
+function addI(t){const n=$('#n_'+t).value.trim(),a=num($('#a_'+t).value);if(!n)return toast('Enter an item name');S.cls[S.fc][t].push({n,a});save();render()}
+function setI(t,x,k,v){S.cls[S.fc][t][x][k]=k=='a'?num(v):v;save();render()}
+function rmI(t,x){S.cls[S.fc][t].splice(x,1);save();render()}
+
+/* ---------- documents ---------- */
+function showBill(id){const p=S.pupils.find(p=>p.id==id);modal(billH(p),1,{n:'Bill-'+p.name,ph:p.ph,t:`${S.set.school}\nFees bill for ${p.name} (${p.cls}), ${S.set.term} ${S.set.session}\nTotal: ${M(fee(p))}\nPaid: ${M(paid(p))}\nBalance due: ${M(bal(p))}`})}
+function billH(p){const s=S.set,it=items(p);
+ return `<div class="doc"><div class="hd">${LG()}<b style="font-size:18px">${esc(s.school)}</b><small>${esc(s.addr)} ${esc(s.phone)}</small><h2>SCHOOL FEES INVOICE</h2></div><div class="meta"><span>Pupil: <b>${esc(p.name)}</b></span><span>Class: <b>${esc(p.cls)}</b> (${p.st=='new'?'New':'Returning'})</span><span>${esc(s.term)}, ${esc(s.session)}</span></div><table>${it.map(i=>`<tr><td>${esc(i.n)}</td><td class="r">${M(i.a)}</td></tr>`).join('')}${p.prev?`<tr><td>Previous balance</td><td class="r">${M(p.prev)}</td></tr>`:''}<tr class="t"><td>Total</td><td class="r">${M(fee(p))}</td></tr><tr><td>Paid so far</td><td class="r">${M(paid(p))}</td></tr><tr class="t"><td>Balance due</td><td class="r">${M(bal(p))}</td></tr></table>${it.length?'':'<p><b>No fees set for this class yet.</b></p>'}<div class="sg"><span>Bill date: ${fd(new Date().toISOString().slice(0,10))}</span><span>Bursar: ____________</span></div></div>`}
+function rcH(x){const s=S.set;
+ return `<div class="doc"><div class="hd">${LG()}<b style="font-size:18px">${esc(s.school)}</b><small>${esc(s.addr)} ${esc(s.phone)}</small><h2>PAYMENT RECEIPT</h2></div><div class="meta"><span>Receipt no: <b>RCT-${String(x.n).padStart(4,'0')}</b></span><span>Date: <b>${fd(x.d)}</b></span></div><table><tr><td>Received from</td><td class="r"><b>${esc(x.nm)}</b></td></tr><tr><td>Class</td><td class="r">${esc(x.cl)}</td></tr><tr><td>Being payment for</td><td class="r">School fees, ${esc(x.tm)}</td></tr><tr><td>Payment method</td><td class="r">${esc(x.m)}</td></tr><tr class="t"><td>Amount received</td><td class="r">${M(x.a)}</td></tr><tr><td>Balance outstanding</td><td class="r">${M(x.b)}</td></tr></table><p style="text-align:center">Thank you for your payment.</p><div class="sg"><span>&nbsp;</span><span>Received by: ____________</span></div></div>`}
+function payF(id){const p=S.pupils.find(x=>x.id==id);
+ modal(`<div class="card"><h3>Record payment · ${esc(p.name)}</h3><p class="mu">Balance due: ${M(bal(p))}</p><div class="row"><input id="pa" type="number" value="${Math.max(0,bal(p))}"><select id="pm"><option>Cash</option><option>Bank transfer</option><option>POS</option><option>Cheque</option></select><input id="pd" type="date" value="${new Date().toISOString().slice(0,10)}"></div><button class="pri" onclick="pay('${id}')">Save &amp; generate receipt</button></div>`)}
+function pay(id){const p=S.pupils.find(x=>x.id==id),a=num($('#pa').value);if(a<=0)return toast('Enter an amount');
+ const x={id:uid(),n:S.rc++,pid:id,nm:p.name,cl:p.cls,tk:tk(),tm:S.set.term+', '+S.set.session,a,m:$('#pm').value,d:$('#pd').value||new Date().toISOString().slice(0,10),b:bal(p)-a};
+ S.pays.push(x);save();render();showRc(x.id)}
+function vRec(){const L=[...S.pays].reverse().slice(0,150);
+ return `<div class="card">${L.length?L.map(x=>`<div class="li"><div><b>${esc(x.nm)}</b><small>RCT-${String(x.n).padStart(4,'0')} · ${fd(x.d)} · ${esc(x.m)} · ${esc(x.tm)}</small></div><div class="r"><b>${M(x.a)}</b></div><button onclick="showRc('${x.id}')">View</button></div>`).join(''):'<p class="mu">No payments recorded yet. Receipts appear here after you record a payment.</p>'}</div>`}
+
+/* ---------- settings, import, backup ---------- */
+function vSet(){const s=S.set,f=(k,l)=>`<label>${l}<input value="${esc(s[k])}" onchange="S.set.${k}=this.value;save();render()"></label>`;
+ return `<div class="card"><h3>School details (shown on bills &amp; receipts)</h3>${logoUI()}${f('school','School name')}${f('addr','Address')}${f('phone','Phone')}${f('cur','Currency symbol')}${f('cc','Country code for WhatsApp (e.g. 234)')}</div><div class="card"><h3>Current term</h3>${f('term','Term')}${f('session','Session')}<button class="pri" onclick="ntm()">Start a new term…</button><p class="mu">Starting a new term carries unpaid balances forward as “previous balance” and marks everyone as returning.</p></div>${cloudUI()}<div class="card"><h3>Manual backup</h3><p class="mu">Copy your data as text for safekeeping.</p><div class="row"><button onclick="bk()">Show backup text</button><button onclick="imp('r')">Restore from backup</button></div></div>`}
+function ntm(){modal(`<div class="card"><h3>Start a new term</h3><label>Term name<input id="nt" placeholder="Second Term"></label><label>Session<input id="ns" value="${esc(S.set.session)}"></label><button class="pri" onclick="ntm2()">Start term</button></div>`)}
+function ntm2(){const t=$('#nt').value.trim(),s=$('#ns').value.trim();if(!t||!s)return toast('Enter term and session');
+ S.pupils.forEach(p=>{p.prev=Math.max(0,bal(p));p.st='ret'});S.set.term=t;S.set.session=s;save();closeM();go('bills')}
+function bk(){modal(`<div class="card"><p class="mu">Copy all of this text and keep it somewhere safe.</p><textarea id="bt" rows="10"></textarea></div>`);$('#bt').value=JSON.stringify(S)}
+function imp(k){const h={p:'Columns: name, class, status (new / returning), previous balance (optional), parent phone (optional)',f:'Columns: class, type (new / returning / both), item, amount. Re-uploading a class replaces its fee list.',r:'Paste your backup text below.'}[k];
+ modal(`<div class="card"><h3>Upload</h3><p class="mu">${h}</p>${k=='r'?'':`<input type="file" accept=".csv,.txt" onchange="rf(this,'${k}')"><p class="mu">Or paste rows copied from Excel / Google Sheets:</p>`}<textarea id="tx" rows="8"></textarea><div class="row"><button class="pri" onclick="doImp('${k}',$('#tx').value)">Import</button></div></div>`)}
+function rf(i,k){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>doImp(k,r.result);r.readAsText(f)}
+function doImp(k,t){
+ if(k=='r'){try{const d=JSON.parse(t);if(!d.set)throw 0;S=d;save();closeM();go('bills');toast('Backup restored')}catch(e){toast('That backup text isn’t valid')}return}
+ const R=t.split(/\r?\n/).filter(l=>l.trim()).map(l=>l.split(/\t|,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(c=>c.trim().replace(/^"|"$/g,'')));
+ if(R.length&&/^(name|pupil|class)/i.test(R[0][0]))R.shift();
+ let n=0;const seen={};
+ R.forEach(r=>{
+  if(k=='p'){if(!r[0]||!r[1])return;S.pupils.push({id:uid(),name:r[0],cls:r[1],st:/^r/i.test(r[2]||'')?'ret':'new',prev:num(r[3]),ph:r[4]||''});if(!S.cls[r[1]])S.cls[r[1]]={new:[],ret:[]};n++}
+  else{if(!r[0]||!r[2])return;const c=S.cls[r[0]]||(S.cls[r[0]]={new:[],ret:[]});if(!seen[r[0]]){seen[r[0]]=1;c.new=[];c.ret=[]}
+   const ty=(r[1]||'')[0]?(r[1][0]).toLowerCase():'';(ty=='n'?['new']:ty=='r'?['ret']:['new','ret']).forEach(x=>c[x].push({n:r[2],a:num(r[3])}));n++}});
+ save();closeM();render();toast(n?'Imported '+n+' rows':'No valid rows found')}
+let SH=null;
+S.set.cc=S.set.cc||'234';
+const LG=()=>S.set.logo?`<img src="${S.set.logo}" alt="" style="max-height:70px;max-width:160px;display:block;margin:0 auto 6px">`:'';
+function logoUI(){return `<div class="row" style="align-items:center">${S.set.logo?`<img src="${S.set.logo}" alt="" style="height:56px;border-radius:6px;background:#fff">`:'<small>No logo yet</small>'}<label style="margin:0;flex:1"><span style="display:block;margin-bottom:3px">School logo</span><input type="file" accept="image/*" onchange="setLogo(this)"></label>${S.set.logo?'<button onclick="rmLogo()">Remove</button>':''}</div>`}
+function rmLogo(){S.set.logo='';save();render()}
+function setLogo(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,320/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.set.logo=c.toDataURL('image/png');save();render();toast('Logo saved')};im.onerror=()=>toast('Could not read that image');im.src=r.result};r.readAsDataURL(f)}
+function phF(id){const p=S.pupils.find(x=>x.id==id);modal(`<div class="card"><h3>Parent’s phone · ${esc(p.name)}</h3><input id="ph" type="tel" value="${esc(p.ph||'')}" placeholder="08012345678"><div class="row"><button class="pri" onclick="savePh('${id}')">Save</button></div></div>`)}
+function savePh(id){S.pupils.find(x=>x.id==id).ph=$('#ph').value.trim();save();closeM();toast('Saved')}
+function showRc(id){const x=S.pays.find(y=>y.id==id),p=S.pupils.find(q=>q.id==x.pid)||{},no='RCT-'+String(x.n).padStart(4,'0');modal(rcH(x),1,{n:'Receipt-'+no,ph:p.ph,t:`${S.set.school}\nReceipt ${no}\nReceived from: ${x.nm} (${x.cl})\nAmount: ${M(x.a)} on ${fd(x.d)}\nBalance outstanding: ${M(x.b)}\nThank you.`})}
+function waNum(ph){let d=String(ph||'').replace(/\D/g,'');if(d[0]=='0')d=(S.set.cc||'234')+d.slice(1);return d}
+function shareDoc(){const el=document.querySelector('#m .doc');if(!el||!SH)return;const sh=SH;if(!window.html2canvas)return fb('',sh);toast('Preparing…');
+ html2canvas(el,{scale:2,backgroundColor:'#fff'}).then(async c=>{const u=c.toDataURL('image/png'),nm=sh.n.replace(/[^\w-]+/g,'_');let pdf=null;
+  try{if(window.jspdf){const w=595,m=28,iw=w-2*m,ih=iw*c.height/c.width,d=new window.jspdf.jsPDF({unit:'pt',format:[w,Math.max(842,ih+2*m)]});d.addImage(u,'PNG',m,m,iw,ih);pdf=d.output('blob')}}catch(e){pdf=null}
+  const f=pdf?new File([pdf],nm+'.pdf',{type:'application/pdf'}):null;
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:sh.n});return}catch(e){if(e&&e.name==='AbortError')return}}
+  fb(u,sh,pdf,nm)}).catch(()=>fb('',sh))}
+function fb(u,sh,pdf,nm){const n=waNum(sh.ph),pu=pdf?URL.createObjectURL(pdf):'';
+ $('#sx').innerHTML=`<div class="card"><h3>Send to parent</h3>${pdf?`<p class="mu">1. Tap <b>Download PDF</b>.<br>2. Open WhatsApp and attach the PDF (tap the paperclip, choose Document).</p><div class="row"><a href="${pu}" download="${nm}.pdf"><button class="pri">\u2b07 Download PDF</button></a><a href="https://wa.me/${n}" target="_blank" rel="noopener"><button>Open WhatsApp${n?' chat':''}</button></a></div>`:''}${u?`<p class="mu">${pdf?'Or press':'Press'} and hold the image to save or share it:</p><img src="${u}" alt="" style="width:100%;max-width:420px;border:1px solid var(--bd);border-radius:8px">`:''}<details><summary class="mu">Send as text instead</summary><textarea id="st" rows="5"></textarea><div class="row"><button onclick="navigator.clipboard&&navigator.clipboard.writeText($('#st').value).then(()=>toast('Copied'))">Copy text</button><a href="https://wa.me/${n}?text=${encodeURIComponent(sh.t)}" target="_blank" rel="noopener"><button>WhatsApp text</button></a></div></details></div>`;$('#st').value=sh.t;$('#sx').scrollIntoView()}
+function brand(){const c=/^#[0-9a-f]{6}$/i.test(S.set.color||'')?S.set.color:'#0f766e',n=parseInt(c.slice(1),16);return `--b:${c};--tn:rgba(${n>>16},${n>>8&255},${n&255},.09)`}
+function band(){const s=S.set;return `<div class="band">${s.logo?`<img src="${s.logo}" alt="">`:''}<div><b>${esc(s.school)}</b><small>${esc([s.addr,s.phone].filter(Boolean).join(' · '))}</small></div></div>`}
+function logoUI(){const L=S.set.logo;return `<label class="lbox">${L?`<img src="${L}" alt="">`:'<span style="font-size:28px">🖼</span>'}<span><b>${L?'Change school logo':'Upload school logo'}</b><small>Tap here to choose an image from your phone or computer</small></span><input type="file" accept="image/*" onchange="setLogo(this)"></label>${L?'<button onclick="rmLogo()">Remove logo</button>':''}<label>Brand color for bills &amp; receipts<input type="color" value="${S.set.color||'#0f766e'}" onchange="S.set.color=this.value;save();render()" style="height:42px;padding:3px"></label>`}
+function billH(p){const s=S.set,it=items(p),b=bal(p),st=b<=0&&fee(p)>0?['PAID','#067647']:paid(p)>0?['PART PAYMENT','#b54708']:['PAYMENT DUE','#b42318'];
+ return `<div class="doc" style="${brand()}">${band()}<div class="ttl"><h2>SCHOOL FEES INVOICE</h2><span style="color:${st[1]};font-weight:700;border:2px solid ${st[1]};border-radius:6px;padding:2px 8px">${st[0]}</span></div><div class="info"><div><small>Pupil</small><b>${esc(p.name)}</b></div><div><small>Class</small><b>${esc(p.cls)} · ${p.st=='new'?'New':'Returning'}</b></div><div><small>Term</small><b>${esc(s.term)}</b></div><div><small>Session</small><b>${esc(s.session)}</b></div></div><table><tr><td style="font-size:11px;color:#666">DESCRIPTION</td><td class="r" style="font-size:11px;color:#666">AMOUNT</td></tr>${it.map(i=>`<tr><td>${esc(i.n)}</td><td class="r">${M(i.a)}</td></tr>`).join('')}${p.prev?`<tr><td>Previous balance</td><td class="r">${M(p.prev)}</td></tr>`:''}<tr class="sub"><td>Total fees</td><td class="r">${M(fee(p))}</td></tr><tr><td>Paid so far</td><td class="r" style="color:#067647">${M(paid(p))}</td></tr><tr class="gt"><td>Balance due</td><td class="r">${M(b)}</td></tr></table>${it.length?'':'<p style="margin:0 20px;color:#b42318"><b>No fees set for this class yet.</b></p>'}<div class="ft">Issued ${fd(new Date().toISOString().slice(0,10))} · Thank you for choosing ${esc(s.school)}</div></div>`}
+function rcH(x){const no='RCT-'+String(x.n).padStart(4,'0'),full=x.b<=0;
+ return `<div class="doc" style="${brand()}">${band()}<div class="ttl"><h2>PAYMENT RECEIPT</h2><span><b>${no}</b> · ${fd(x.d)}</span></div><div class="amt"><small>Amount received</small><b>${M(x.a)}</b><small style="color:${full?'#067647':'#b54708'};font-weight:700">${full?'PAID IN FULL':'PART PAYMENT'}</small></div><div class="info"><div><small>Received from</small><b>${esc(x.nm)}</b></div><div><small>Class</small><b>${esc(x.cl)}</b></div><div><small>Payment for</small><b>School fees, ${esc(x.tm)}</b></div><div><small>Method</small><b>${esc(x.m)}</b></div></div><table><tr class="sub"><td>Balance outstanding</td><td class="r">${M(x.b)}</td></tr></table><div class="ft">Thank you for your payment · ${esc(S.set.school)}</div></div>`}
+function words(n){const w=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],t=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'],sc=['',' thousand',' million',' billion'];
+ const h=x=>x<20?w[x]:x<100?t[x/10|0]+(x%10?'-'+w[x%10]:''):w[x/100|0]+' hundred'+(x%100?' and '+h(x%100):'');
+ let x=Math.floor(n),i=0,o=[];if(!x)return 'zero';while(x){const c=x%1000;if(c)o.unshift(h(c)+sc[i]);x=Math.floor(x/1000);i++}return o.join(', ')}
+const wd=a=>Number.isInteger(a)&&a>0?(w=>w[0].toUpperCase()+w.slice(1))(words(a))+(S.set.cur=='₦'?' naira':'')+' only':'';
+function rows(){const L=filt();
+ return L.length?L.map(p=>{const b=bal(p),ok=b<=0&&fee(p)>0;
+ return `<div class="li"><div><b>${esc(p.name)}</b><small>${esc(p.cls)} · ${p.st=='new'?'New':'Returning'}${base(p).length?'':' · ⚠ no fees set for this class'}</small></div><div class="r"><b>${M(fee(p))}</b><small class="${ok?'ok':'dn'}">${ok?'Paid ✓':'Owes '+M(b)}</small></div><div class="ac"><button onclick="showBill('${p.id}')">Bill</button><button class="pri" onclick="payF('${p.id}')">Pay</button><button onclick="editP('${p.id}')">⚙</button></div></div>`}).join(''):'<p class="mu">No pupils to show.</p>'}
+function vFees(){const cs=Object.keys(S.cls);if(!S.fc||!S.cls[S.fc])S.fc=cs[0];const c=S.cls[S.fc];
+ let h=`<div class="card"><div class="row"><input id="nc" placeholder="New class, e.g. Primary 1"><button class="pri" onclick="addC()">Add class</button><button onclick="imp('f')">⬆ Upload fees</button></div></div>`;
+ if(!c)return h+`<p class="mu">Add your first class above, or upload a fee list.</p>`;
+ h+=`<div class="row"><select onchange="S.fc=this.value;render()">${cs.map(k=>`<option ${k==S.fc?'selected':''}>${esc(k)}</option>`).join('')}</select><button onclick="sure(this,()=>delC())">Delete class</button></div><p class="mu">Tick “Optional” for items only some pupils pay for (bus, lunch, uniform…). You choose them per pupil with ⚙.</p><div class="two">`;
+ for(const t of['new','ret'])h+=`<div class="card"><h3>${t=='new'?'New pupils':'Returning pupils'}</h3>${c[t].map((i,x)=>`<div class="row"><input value="${esc(i.n)}" onchange="setI('${t}',${x},'n',this.value)"><input type="number" value="${i.a}" onchange="setI('${t}',${x},'a',this.value)"><label style="margin:0;display:flex;gap:4px;align-items:center;color:var(--tx)"><input type="checkbox" style="width:auto;display:inline" ${i.o?'checked':''} onchange="setI('${t}',${x},'o',this.checked)">Optional</label><button onclick="rmI('${t}',${x})">✕</button></div>`).join('')}<div class="row"><input id="n_${t}" placeholder="Item, e.g. Tuition"><input id="a_${t}" type="number" placeholder="Amount"><button class="pri" onclick="addI('${t}')">+</button></div><b>Required total: ${M(c[t].filter(i=>!i.o).reduce((a,i)=>a+i.a,0))}</b></div>`;
+ return h+'</div>'}
+function editP(id){const p=S.pupils.find(x=>x.id==id),o=base(p).filter(i=>i.o);p.opt=p.opt||[];p.disc=p.disc||[];
+ modal(`<div class="card"><h3>${esc(p.name)}</h3><label>Name<input value="${esc(p.name)}" onchange="pf('${id}','name',this.value)"></label><div class="row"><select onchange="pf('${id}','cls',this.value,1)">${Object.keys(S.cls).map(c=>`<option ${c==p.cls?'selected':''}>${esc(c)}</option>`).join('')}</select><select onchange="pf('${id}','st',this.value,1)"><option value="new" ${p.st=='new'?'selected':''}>New pupil</option><option value="ret" ${p.st=='ret'?'selected':''}>Returning pupil</option></select></div><label>Parent’s phone<input type="tel" value="${esc(p.ph||'')}" onchange="pf('${id}','ph',this.value)"></label><label>Previous balance<input type="number" value="${p.prev||0}" onchange="pf('${id}','prev',num(this.value))"></label></div>${o.length?`<div class="card"><h3>Optional items</h3>${o.map((i,k)=>`<label style="display:flex;gap:8px;align-items:center;color:var(--tx);font-size:15px"><input type="checkbox" style="width:auto;display:inline" ${p.opt.includes(i.n)?'checked':''} onchange="togO('${id}',${k})">${esc(i.n)} · ${M(i.a)}</label>`).join('')}</div>`:''}<div class="card"><h3>Discounts &amp; scholarships</h3>${p.disc.map((d,k)=>`<div class="row"><span style="flex:1">${esc(d.n)} · ${d.pct?d.pct+'%':M(d.a)}</span><button onclick="rmD('${id}',${k})">✕</button></div>`).join('')}<div class="row"><input id="dn" placeholder="e.g. Sibling discount"><input id="da" placeholder="Amount or 10%"><button class="pri" onclick="addD('${id}')">+</button></div></div><div class="card"><button onclick="sure(this,()=>{delP('${id}');closeM()})">Delete pupil</button></div>`)}
+function pf(id,k,v,re){S.pupils.find(x=>x.id==id)[k]=v;if(k=='cls'&&!S.cls[v])S.cls[v]={new:[],ret:[]};save();render();if(re)editP(id)}
+function togO(id,k){const p=S.pupils.find(x=>x.id==id),nm=base(p).filter(i=>i.o)[k].n;p.opt=p.opt||[];const j=p.opt.indexOf(nm);j<0?p.opt.push(nm):p.opt.splice(j,1);save();render();editP(id)}
+function addD(id){const p=S.pupils.find(x=>x.id==id),n=$('#dn').value.trim(),v=$('#da').value.trim();if(!n||!num(v))return toast('Enter a name and an amount');(p.disc=p.disc||[]).push(v.includes('%')?{n,pct:num(v)}:{n,a:num(v)});save();render();editP(id)}
+function rmD(id,k){S.pupils.find(x=>x.id==id).disc.splice(k,1);save();render();editP(id)}
+function hist(p){const P=S.pays.filter(x=>x.pid===p.id&&x.tk===tk()).sort((a,b)=>a.n-b.n);if(!P.length)return '';let r=fee(p);const g='font-size:11px;color:#666';
+ return `<div class="ttl"><h2 style="font-size:12px">PAYMENT HISTORY</h2></div><table><tr><td style="${g}">DATE · RECEIPT</td><td class="r" style="${g}">PAID</td><td class="r" style="${g}">BALANCE</td></tr>${P.map(x=>{if(!x.v)r-=x.a;return `<tr style="${x.v?'text-decoration:line-through;color:#999':''}"><td>${fd(x.d)} · RCT-${String(x.n).padStart(4,'0')}<br><small>${esc(x.m)}${x.v?' · cancelled':''}</small></td><td class="r">${M(x.a)}</td><td class="r">${x.v?'—':M(r)}</td></tr>`}).join('')}</table>`}
+function billH(p){const s=S.set,it=items(p),b=bal(p),st=b<=0&&fee(p)>0?['PAID','#067647']:paid(p)>0?['PART PAYMENT','#b54708']:['PAYMENT DUE','#b42318'];
+ return `<div class="doc" style="${brand()}">${band()}<div class="ttl"><h2>SCHOOL FEES INVOICE</h2><span style="color:${st[1]};font-weight:700;border:2px solid ${st[1]};border-radius:6px;padding:2px 8px">${st[0]}</span></div><div class="info"><div><small>Pupil</small><b>${esc(p.name)}</b></div><div><small>Class</small><b>${esc(p.cls)} · ${p.st=='new'?'New':'Returning'}</b></div><div><small>Term</small><b>${esc(s.term)}</b></div><div><small>Session</small><b>${esc(s.session)}</b></div></div><table><tr><td style="font-size:11px;color:#666">DESCRIPTION</td><td class="r" style="font-size:11px;color:#666">AMOUNT</td></tr>${it.map(i=>`<tr><td>${esc(i.n)}</td><td class="r">${M(i.a)}</td></tr>`).join('')}${p.prev?`<tr><td>Previous balance</td><td class="r">${M(p.prev)}</td></tr>`:''}<tr class="sub"><td>Total fees</td><td class="r">${M(fee(p))}</td></tr><tr><td>Paid so far</td><td class="r" style="color:#067647">${M(paid(p))}</td></tr><tr class="gt"><td>Balance due</td><td class="r">${M(b)}</td></tr></table>${base(p).length?'':'<p style="margin:0 20px;color:#b42318"><b>No fees set for this class yet.</b></p>'}${hist(p)}<div class="ft">Issued ${fd(new Date().toISOString().slice(0,10))} · Thank you for choosing ${esc(s.school)}</div></div>`}
+function rcH(x){const no='RCT-'+String(x.n).padStart(4,'0'),full=x.b<=0,tg=x.v?['CANCELLED','#b42318']:full?['PAID IN FULL','#067647']:['PART PAYMENT','#b54708'];
+ return `<div class="doc" style="${brand()}">${band()}<div class="ttl"><h2>PAYMENT RECEIPT</h2><span><b>${no}</b> · ${fd(x.d)}</span></div><div class="amt"><small>Amount received</small><b ${x.v?'style="text-decoration:line-through"':''}>${M(x.a)}</b><small>${wd(x.a)}</small><small style="color:${tg[1]};font-weight:700">${tg[0]}</small></div><div class="info"><div><small>Received from</small><b>${esc(x.nm)}</b></div><div><small>Class</small><b>${esc(x.cl)}</b></div><div><small>Payment for</small><b>School fees, ${esc(x.tm)}</b></div><div><small>Method</small><b>${esc(x.m)}</b></div></div><table><tr class="sub"><td>Balance outstanding</td><td class="r">${M(x.b)}</td></tr></table><div class="ft">Thank you for your payment · ${esc(S.set.school)}</div></div>`}
+function showRc(id){const x=S.pays.find(y=>y.id==id),p=S.pupils.find(q=>q.id==x.pid)||{},no='RCT-'+String(x.n).padStart(4,'0');modal(rcH(x),1,{n:'Receipt-'+no,ph:p.ph,t:`${S.set.school}\nReceipt ${no}\nReceived from: ${x.nm} (${x.cl})\nAmount: ${M(x.a)} on ${fd(x.d)}\nBalance outstanding: ${M(x.b)}\nThank you.`});if(!x.v)$('#sx').innerHTML=`<button onclick="sure(this,()=>voidR('${id}'))">Void this receipt</button>`}
+function voidR(id){S.pays.find(y=>y.id==id).v=1;save();render();showRc(id);toast('Receipt cancelled')}
+function vRec(){const L=[...S.pays].reverse().slice(0,150);return `<div class="card">${L.length?L.map(x=>`<div class="li" style="${x.v?'opacity:.55':''}"><div><b style="${x.v?'text-decoration:line-through':''}">${esc(x.nm)}</b><small>RCT-${String(x.n).padStart(4,'0')} · ${fd(x.d)} · ${esc(x.m)} · ${esc(x.tm)}${x.v?' · cancelled':''}</small></div><div class="r"><b>${M(x.a)}</b></div><button onclick="showRc('${x.id}')">View</button></div>`).join(''):'<p class="mu">No payments recorded yet. Receipts appear here after you record a payment.</p>'}</div>`}
+function remind(p){const t=`Dear parent, this is a reminder that ${p.name} (${p.cls}) has an outstanding school fees balance of ${M(bal(p))} for ${S.set.term}, ${S.set.session}. Kindly make payment. Thank you. - ${S.set.school}`;return `<a href="https://wa.me/${waNum(p.ph)}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener"><button class="pri">Remind</button></a>`}
+function vRep(){const cs=[...new Set(S.pupils.map(p=>p.cls))],R=cs.map(c=>{const L=S.pupils.filter(p=>p.cls==c);return{c,n:L.length,b:L.reduce((a,p)=>a+fee(p),0),g:L.reduce((a,p)=>a+paid(p),0)}}),D=S.pupils.filter(p=>bal(p)>0&&(!S.bc||p.cls==S.bc)).sort((a,b)=>bal(b)-bal(a));
+ return `<div class="card"><h3>Collection by class · ${esc(S.set.term)}</h3>${R.map(r=>{const pc=r.b?Math.max(0,Math.min(100,Math.round(r.g*100/r.b))):0;return `<div style="margin:10px 0"><div style="display:flex;justify-content:space-between"><b>${esc(r.c)}</b><small>${r.n} pupils · ${pc}%</small></div><div style="height:10px;background:var(--bd);border-radius:6px;overflow:hidden"><div style="width:${pc}%;height:100%;background:var(--ac)"></div></div><small>${M(r.g)} of ${M(r.b)}</small></div>`}).join('')||'<p class="mu">No data yet.</p>'}<b>Total: ${M(R.reduce((a,r)=>a+r.g,0))} of ${M(R.reduce((a,r)=>a+r.b,0))}</b></div><div class="card"><h3>Export (opens in Excel)</h3><div class="row"><button onclick="exp('s')">Class payment sheet</button><button onclick="exp('p')">All payments</button></div></div><div class="card"><h3>Debtors (${D.length})</h3><div class="row"><select onchange="S.bc=this.value;render()"><option value="">All classes</option>${cs.map(c=>`<option ${c==S.bc?'selected':''}>${esc(c)}</option>`).join('')}</select></div>${D.map(p=>`<div class="li"><div><b>${esc(p.name)}</b><small>${esc(p.cls)}</small></div><b class="dn">${M(bal(p))}</b>${remind(p)}</div>`).join('')||'<p class="mu">Nobody owes anything 🎉</p>'}</div>`}
+function csv(R){return '\ufeff'+R.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n')}
+async function exp(k){const no=x=>'RCT-'+String(x.n).padStart(4,'0'),R=k=='s'?[['Class','Pupil','Status','Total fees','Paid','Balance','Parent phone']].concat(S.pupils.slice().sort((a,b)=>a.cls.localeCompare(b.cls)||a.name.localeCompare(b.name)).map(p=>[p.cls,p.name,p.st=='new'?'New':'Returning',fee(p),paid(p),bal(p),p.ph||''])):[['Receipt','Date','Pupil','Class','Term','Method','Amount','Status']].concat(S.pays.map(x=>[no(x),x.d,x.nm,x.cl,x.tm,x.m,x.a,x.v?'Cancelled':'OK']));
+ const d=csv(R),fn=(k=='s'?'class-payment-sheet':'all-payments')+'.csv';let dl=null;try{dl=await claude.use('downloads')}catch(e){}
+ if(dl){try{await dl.save({filename:fn,data:d})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d],{type:'text/csv'}));a.download=fn;document.body.appendChild(a);a.click();a.remove()}}
+function optL(c){const m={};['new','ret'].forEach(t=>c[t].forEach(i=>{if(i.o&&!(i.n in m))m[i.n]=i.a}));Object.keys(m).forEach(n=>['new','ret'].forEach(t=>{if(!c[t].some(i=>i.o&&i.n==n))c[t].push({n,a:m[n],o:true})}));return Object.keys(m).map(n=>({n,a:m[n]}))}
+function setO(k,f,v){const c=S.cls[S.fc],old=optL(c)[k].n;['new','ret'].forEach(t=>c[t].forEach(i=>{if(i.o&&i.n==old)i[f]=f=='a'?num(v):v}));if(f=='n')S.pupils.forEach(p=>{if(p.cls==S.fc&&p.opt)p.opt=p.opt.map(n=>n==old?v:n)});save();render()}
+function rmO(k){const c=S.cls[S.fc],old=optL(c)[k].n;['new','ret'].forEach(t=>c[t]=c[t].filter(i=>!(i.o&&i.n==old)));save();render()}
+function addO(){const c=S.cls[S.fc],n=$('#on').value.trim(),a=num($('#oa').value);if(!n)return toast('Enter an item name');if(optL(c).some(i=>i.n==n))return toast('That item already exists');['new','ret'].forEach(t=>c[t].push({n,a,o:true}));save();render()}
+function vFees(){const cs=Object.keys(S.cls);if(!S.fc||!S.cls[S.fc])S.fc=cs[0];const c=S.cls[S.fc];
+ let h=`<div class="card"><div class="row"><input id="nc" placeholder="New class, e.g. Primary 1"><button class="pri" onclick="addC()">Add class</button><button onclick="imp('f')">⬆ Upload fees</button></div></div>`;
+ if(!c)return h+`<p class="mu">Add your first class above, or upload a fee list.</p>`;
+ const O=optL(c);
+ h+=`<div class="row"><select onchange="S.fc=this.value;render()">${cs.map(k=>`<option ${k==S.fc?'selected':''}>${esc(k)}</option>`).join('')}</select><button onclick="sure(this,()=>delC())">Delete class</button></div><div class="two">`;
+ for(const t of['new','ret'])h+=`<div class="card"><h3>${t=='new'?'New pupils':'Returning pupils'} · required fees</h3>${c[t].map((i,x)=>i.o?'':`<div class="row"><input value="${esc(i.n)}" onchange="setI('${t}',${x},'n',this.value)"><input type="number" value="${i.a}" onchange="setI('${t}',${x},'a',this.value)"><button onclick="rmI('${t}',${x})">✕</button></div>`).join('')}<div class="row"><input id="n_${t}" placeholder="Item, e.g. Tuition"><input id="a_${t}" type="number" placeholder="Amount"><button class="pri" onclick="addI('${t}')">+</button></div><b>Required total: ${M(c[t].filter(i=>!i.o).reduce((a,i)=>a+i.a,0))}</b></div>`;
+ h+=`</div><div class="card"><h3>Optional fees</h3><p class="mu">Extras only some pupils pay for, like school bus, lunch, uniform or extra lessons. They apply to both new and returning pupils. To add one to a pupil’s bill, tap ⚙ next to the pupil and tick it.</p>${O.map((i,k)=>`<div class="row"><input value="${esc(i.n)}" onchange="setO(${k},'n',this.value)"><input type="number" value="${i.a}" onchange="setO(${k},'a',this.value)"><button onclick="rmO(${k})">✕</button></div>`).join('')}<div class="row"><input id="on" placeholder="e.g. School bus"><input id="oa" type="number" placeholder="Amount"><button class="pri" onclick="addO()">+</button></div></div>`;
+ return h}
+/* ===== Multi-device sync with Firebase (email + password login) ===== */
+/* STEP: replace the four PASTE_ values below with your own Firebase web app config. */
+const FB={apiKey:"AIzaSyCC8YwDTTJxtmQZQGIpRrE3o_QSr_S0tmo",authDomain:"school-billing-6b6ba.firebaseapp.com",projectId:"school-billing-6b6ba",appId:"1:271482109402:web:e8fc0a943c69e9e0e314e3"};
+const ON=!FB.apiKey.startsWith('PASTE')&&!!window.firebase;
+let AU=null,FS=null,UID=null,UN=null,READY=false,FIRST=true,ST='',TM,LL='',UNS=null;
+const NEWS=()=>({set:{school:'Your School Name',addr:'',phone:'',term:'First Term',session:'2026/2027',cur:'\u20a6',cc:'234'},cls:{},pupils:[],pays:[],rc:1,tab:'bills'});
+const dref=k=>FS.collection('users').doc(UID).collection('data').doc(k);
+const rs=()=>{const e=$('#cs');if(e)e.textContent=ST};
+const UIK=['tab','q','bc','fc'];
+function wipe(){S=NEWS();try{localStorage.removeItem('bill1')}catch(e){}}
+function SYNC(){if(!READY)return;clearTimeout(TM);TM=setTimeout(push,1500)}
+async function push(){if(!READY)return;try{const o=JSON.parse(JSON.stringify(S)),lg=o.set.logo||'';o.set.logo='';UIK.forEach(k=>delete o[k]);const j=JSON.stringify(o);if(j.length>900000){ST='Data is too big to sync \u2014 use Reports \u2192 Export';return rs()}
+ if(lg!==LL){await dref('logo').set({v:lg});LL=lg}
+ await dref('ledger').set({json:j,at:S.at||Date.now()});ST='Synced at '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}catch(e){ST='Sync failed \u2014 it will retry on your next change'}rs()}
+function listen(){if(UNS)UNS();FIRST=true;
+ UNS=dref('ledger').onSnapshot(async d=>{if(d.metadata.hasPendingWrites)return;const r=d.exists?d.data():null;
+  if(!r){READY=true;if(S.pupils.length||Object.keys(S.cls).length)push();FIRST=false;return}
+  if(r.at>(S.at||0)){const o=JSON.parse(r.json);o.at=r.at;UIK.forEach(k=>o[k]=S[k]);
+   try{const l=await dref('logo').get();o.set.logo=l.exists?l.data().v:''}catch(e){o.set.logo=(S.set&&S.set.logo)||''}
+   LL=o.set.logo;S=o;lsave();READY=true;render();if(!FIRST)toast('Updated from another device')}
+  else{READY=true;if((S.at||0)>r.at)push()}
+  FIRST=false;if(!ST||ST.startsWith('Offline'))ST='Synced';rs()},
+ e=>{ST='Offline \u2014 changes will sync when you reconnect';rs()})}
+function gate(h){let g=$('#lg');if(!g){g=document.createElement('div');g.id='lg';document.body.appendChild(g)}g.innerHTML=h;g.style.display='flex'}
+function ungate(){const g=$('#lg');if(g)g.style.display='none'}
+function loginUI(msg){gate(`<div class="card"><h3>\ud83e\uddfe School Billing</h3><p class="mu">Sign in to open your records on any device.</p><label>Email<input id="le" type="email" autocomplete="username"></label><label>Password<input id="lp" type="password" autocomplete="current-password"></label><p class="dn" id="lm">${esc(msg||'')}</p><div class="row"><button class="pri" onclick="doAuth(0)">Sign in</button><button onclick="doAuth(1)">Create account</button></div><button onclick="doReset()">Forgot password?</button></div>`)}
+async function doAuth(c){const e=$('#le').value.trim(),p=$('#lp').value;if(!e||!p)return;try{c?await AU.createUserWithEmailAndPassword(e,p):await AU.signInWithEmailAndPassword(e,p)}catch(x){$('#lm').textContent=({'auth/wrong-password':'Wrong password','auth/invalid-credential':'Wrong email or password','auth/user-not-found':'No account with that email','auth/email-already-in-use':'That email already has an account \u2014 sign in instead','auth/weak-password':'Use at least 6 characters','auth/invalid-email':'Enter a valid email','auth/operation-not-allowed':'Account creation is switched off'})[x.code]||'Could not sign in ('+x.code+')'}}
+async function doReset(){const e=$('#le').value.trim();if(!e)return $('#lm').textContent='Type your email first';try{await AU.sendPasswordResetEmail(e);$('#lm').textContent='Password reset email sent'}catch(x){$('#lm').textContent='Could not send the reset email'}}
+async function out(){clearTimeout(TM);await push();if(ST.startsWith('Sync failed')||ST.startsWith('Data is too big')){toast('Could not sync yet \u2014 check your connection first');return}
+ if(UNS)UNS();UNS=null;READY=false;wipe();try{localStorage.removeItem('bill1u')}catch(e){}render();await AU.signOut()}
+function cloudUI(){return `<div class="card"><h3>\u2601 Multi-device sync</h3>${ON?`<p class="mu" id="cs">${esc(ST||'Connecting\u2026')}</p><p class="mu">Signed in as ${esc(UN||'')}. Open this website on any device, sign in, and you will see the same records.</p><div class="row"><button class="pri" onclick="push()">Sync now</button><button onclick="out()">Sign out</button></div>`:`<p class="mu">Sync isn\u2019t switched on yet, so records are saved only in this browser. Follow the setup steps to turn it on.</p>`}</div>`}
+if(ON){try{firebase.initializeApp(FB);AU=firebase.auth();FS=firebase.firestore();gate('<div class="card"><p class="mu">Loading\u2026</p></div>');
+ AU.onAuthStateChanged(u=>{if(!u){UID=null;READY=false;if(UNS){UNS();UNS=null}loginUI();return}
+  UID=u.uid;UN=u.email;let own=null;try{own=localStorage.getItem('bill1u')}catch(e){}if(own&&own!==UID)wipe();try{localStorage.setItem('bill1u',UID)}catch(e){}
+  ungate();render();listen()})}catch(e){gate('<div class="card"><p class="dn">Firebase setup problem: '+esc(e.message)+'</p></div>')}}
+
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+render();
+</script></body></html>

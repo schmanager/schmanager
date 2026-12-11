@@ -1,0 +1,343 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson Plans</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#15803D"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--b:#15803D;--b2:#16a34a;--bg:#f3f8f4;--cd:#fff;--tx:#14231a;--mu:#5b6f61;--bd:#dbe8de;--no:#dc2626;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a14;--cd:#17261d;--tx:#ecf5ee;--mu:#9bb3a2;--bd:#26382d}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 46px;display:flex;align-items:center;gap:12px;border-radius:0 0 28px 28px}
+header img{width:46px;height:46px;border-radius:14px;background:#fff;object-fit:contain;padding:3px}header b{font-size:19px;display:block}header small{opacity:.9}
+header button{margin-left:auto;background:rgba(255,255,255,.22);color:#fff;border:0}
+main{max-width:720px;margin:-30px auto 0;padding:0 14px}
+.card{background:var(--cd);border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:0 6px 22px rgba(60,20,40,.08);border:1px solid var(--bd)}
+.card.in{box-shadow:none;padding:10px;border-radius:16px;background:var(--bg);margin:0 0 10px}
+h3{margin:0 0 8px;font-size:16px}.mu{color:var(--mu);font-size:13px}.dn{color:var(--no)}
+input,select,textarea,button{font:inherit;color:inherit;border:1px solid var(--bd);background:var(--bg);border-radius:12px;padding:10px 12px;max-width:100%}input,select,textarea{width:100%}textarea{resize:vertical;line-height:1.4}
+.card.in input,.card.in textarea{background:var(--cd)}
+button{cursor:pointer;background:var(--cd);font-weight:600;width:auto}button.pri{background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;border:0}button.sm{padding:6px 10px;font-size:13px}button:disabled{opacity:.6}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0}label input,label select,label textarea{margin-top:4px;color:var(--tx)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1;min-width:110px}.row>button{flex:0 0 auto}.row>label{margin:0}
+.rw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}.rw:last-child{border:0}.nm{font-weight:600;flex:1;min-width:0}
+.chips{display:flex;gap:6px;margin:0 0 8px}.chips button{flex:1;font-size:14px;padding:9px 12px}.chips button.on{background:var(--b);color:#fff;border-color:var(--b)}
+#m{display:none;position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:9;padding:calc(10px + env(safe-area-inset-top)) 12px 40px}#m .bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+#t{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;opacity:0;transition:.25s;z-index:20;pointer-events:none;max-width:90%;text-align:center}#t.on{opacity:1}
+.empty{text-align:center;padding:26px 18px}.empty h3{margin-bottom:6px}
+
+/* ---------- printed lesson plan (A4) ---------- */
+.lpg{width:794px;height:1123px;background:#fff;color:#111;padding:44px 48px;font:12.5px/1.45 Georgia,'Times New Roman',serif;border:1px solid #d8ccd2;margin:0 auto 14px;overflow:hidden}
+.lpg.flat{border:0;margin:0}#m .lpg{zoom:var(--z,1)}
+.lpg .lh{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--c);padding-bottom:8px}.lpg .lh img{height:56px;max-width:90px;object-fit:contain}
+.lpg .lh b{display:block;font-size:20px;line-height:1.1;text-transform:uppercase;font-family:system-ui,Segoe UI,Roboto,sans-serif}.lpg .lh i{font-size:11px;font-style:normal;color:#444}
+.lpg h1{margin:10px 0 6px;font:800 17px system-ui,Segoe UI,Roboto,sans-serif;text-align:center;letter-spacing:.5px;color:var(--c)}
+.lpg table{width:100%;border-collapse:collapse}.lpg td,.lpg th{border:1px solid #888;padding:4px 7px;text-align:left;vertical-align:top}.lpg th{background:#e8f3ea;width:19%;font-weight:700}
+.lpg .bl{margin:0 0 9px}.lpg .bl>h4{margin:0 0 3px;font:700 12.5px system-ui,Segoe UI,Roboto,sans-serif;color:var(--c);border-bottom:1px solid #ccc;padding-bottom:2px}
+.lpg .nt h5{margin:7px 0 2px;font:700 12.5px system-ui,Segoe UI,Roboto,sans-serif}.lpg .nt p{margin:0 0 3px}.lpg .nt .li{padding-left:18px;text-indent:-18px;margin:0 0 2px}
+.lpg ol,.lpg ul{margin:0;padding-left:20px}.lpg p{margin:0}
+.lpg .stp{border:1px solid #888;margin:0 0 7px}.lpg .stp .sh{background:#e8f3ea;padding:3px 7px;font:700 12px system-ui,Segoe UI,Roboto,sans-serif;display:flex;justify-content:space-between}
+.lpg .stp .sc{display:flex}.lpg .stp .sc>div{flex:1;padding:4px 7px}.lpg .stp .sc>div+div{border-left:1px solid #888}.lpg .stp small{display:block;font:700 10.5px system-ui,Segoe UI,Roboto,sans-serif;color:#555;margin-bottom:1px}
+.lpg .sg{display:flex;gap:30px;margin-top:22px}.lpg .sg>div{flex:1}.lpg .sg .sp{min-height:58px;text-align:center}.lpg .sg .ln{border-top:1px solid #333;padding-top:3px;font-size:11px;color:#444}.lpg .stp .bd{background:#f1f8f3}.lpg .rm{margin:6px 0;font-size:12px}.lpg .stm{justify-content:center}
+
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+input,select,textarea{font-size:16px}button{min-height:44px;font-size:15px}button.sm{min-height:36px}
+main.wide{max-width:1100px}
+.lb{font-size:13px;color:var(--mu);margin:8px 0 4px}
+.tp{display:flex;gap:8px;align-items:stretch}.tp input{flex:1;min-width:0}.ai{flex:0 0 auto;padding:0 14px;box-shadow:0 4px 12px rgba(21,128,61,.35)}
+@media(max-width:400px){.lg{display:none}}
+.stt{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.s-draft{background:#e5e7eb;color:#374151}.s-pending{background:#fef3c7;color:#92400e}.s-approved{background:#dcfce7;color:#166534}
+.sy{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;padding:6px 12px;border-radius:999px;font:700 12px system-ui,sans-serif;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.sy:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:6px}
+.sy.loc{background:#b45309}.sy.ok{background:#15803D}.sy.ing{background:#0369a1}
+fieldset.fs{border:0;padding:0;margin:0;min-width:0}
+.g3{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
+@media(min-width:760px){.g3{grid-template-columns:repeat(3,1fr)}}
+.g3 .c{border-radius:14px;padding:8px;background:var(--cd);border:1px solid var(--bd);border-top:4px solid var(--b)}.g3 .c.s{border-top-color:#0369a1}.g3 .c.b{border:0;background:none;padding:0}
+.g3 label{margin:0}.g3 textarea{margin-top:4px}
+.bb{background:#1c2b22;color:#f4f7f2;border:6px solid #8a5a2b!important;border-radius:10px;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:17px;line-height:1.55;box-shadow:inset 0 0 22px rgba(0,0,0,.55)}
+.bb::placeholder{color:#a9bfae}.c.b>label{color:var(--tx);font-weight:700}
+.op{background:#dcfce7;color:#14532d;border-left:4px solid var(--b);padding:8px 10px;border-radius:8px;font-weight:600;margin-bottom:8px}
+.or{display:flex;gap:6px;align-items:center;margin:0 0 6px}.or b{width:22px;flex:0 0 22px}
+.alert{background:#fef3c7;color:#92400e;padding:8px 10px;border-radius:12px;margin-bottom:8px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+h4.grp{margin:12px 0 2px;color:var(--b);font-size:14px}h4.grp span{background:var(--b);color:#fff;border-radius:999px;padding:0 7px;font-size:11px}
+.cm{background:var(--bg);border-left:3px solid var(--b);padding:6px 10px;border-radius:8px;margin:6px 0}
+.stm{display:flex;align-items:center;gap:10px;margin-top:6px}.stm .sgn{height:48px;max-width:140px}
+.stm .rd{border:2px solid #15803D;color:#15803D;border-radius:8px;padding:4px 10px;transform:rotate(-5deg);font:800 11px/1.3 system-ui,sans-serif;text-align:center;letter-spacing:.5px}
+canvas#sg{width:100%;height:120px;background:#fff;border:1px dashed var(--bd);border-radius:12px;touch-action:none}
+.xm{position:relative;flex:0 0 auto}.xm .mn{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:8px;min-width:260px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.2);flex-direction:column;gap:6px}.xm .mn.on{display:flex}.xm .mn p{margin:2px 4px}
+</style></head><body>
+<div id="app"></div><div id="m"></div><div id="t"></div><div id="sy" class="sy loc">Saved locally</div>
+<script>
+function cleanSid(v){v=String(v||'').toLowerCase().replace(/[^a-z0-9-]/g,'');return v==='default'?'':v}
+function SID(){return localStorage.getItem('res_sid')||''}
+function setSchool(q){q=cleanSid(q);if(q===SID())return true;try{var n=JSON.parse(localStorage.getItem('res_q')||'[]').length;if(n&&!confirm('Some scores on this phone have not been sent yet and will be lost if you switch school. Continue?'))return false;
+ ['res1','res_adm','res_tch','res_q','res_imgq','res_imgq0','res_mig','att1','idc1','bill1','bill1u'].forEach(function(k){localStorage.removeItem(k)});
+ Object.keys(localStorage).filter(function(k){return k.indexOf('lp2:')==0}).forEach(function(k){localStorage.removeItem(k)});
+ if(q)localStorage.setItem('res_sid',q);else localStorage.removeItem('res_sid')}catch(e){}return true}
+(function(){try{var q=new URLSearchParams(location.search).get('s');if(q){setSchool(q);history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}})();
+const $=s=>document.querySelector(s),esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),uid=()=>Math.random().toString(36).slice(2,9);
+const fd=d=>{const x=new Date(d+'T00:00');return isNaN(x)?'':x.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};
+const slug=s=>String(s).replace(/[^\p{L}\p{N}-]+/gu,'_');
+function toast(m){const t=$('#t');t.textContent=m;t.className='on';clearTimeout(toast.h);toast.h=setTimeout(()=>t.className='',2600)}
+
+/* ---------- data ---------- */
+const LK='lp2:';let R=null,P={plans:[],k:'',since:0},V={view:'home',id:null,busy:0,form:{dur:40},fl:{cls:'',st:''},rc:'',rn:localStorage.getItem('lp_rn')||''},SY={busy:0,ok:0},SG={d:0,cl:0};
+const loadR=()=>{try{R=JSON.parse(localStorage.getItem('res1'))}catch(e){R=null}};
+const set=()=>(R&&R.set)||{},col=()=>'#15803D';
+const AC=()=>localStorage.getItem('res_adm')||'',TI=()=>{try{return JSON.parse(localStorage.getItem('res_tch'))}catch(e){return null}},CODE=()=>AC()||(TI()||{}).c||'';
+const who=()=>AC()?'':((TI()||{}).n||'');
+const cur=()=>P.plans.find(p=>p.id==V.id);
+/* each login (admin or one teacher) gets its own private copy of the plans on this phone */
+const hsh=s=>{let h=5381;for(const c of String(s))h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(36)};
+const own=()=>AC()?'admin':'t'+hsh(CODE());
+const saveLocal=()=>{try{localStorage.setItem(LK+P.k,JSON.stringify({plans:P.plans,since:P.since}))}catch(e){toast('Phone storage is full')}badge()};
+function loadP(){const k=own();if(P.k===k)return;P={plans:[],k,since:0};
+ try{const d=JSON.parse(localStorage.getItem(LK+k));if(d&&Array.isArray(d.plans)){P.plans=d.plans;P.since=d.since||0}
+  else{const o=JSON.parse(localStorage.getItem('lp1'));if(o&&Array.isArray(o.plans))P.plans=o.plans.filter(p=>AC()||p.teacher===who()).map(p=>({...p,dirty:1}))}}catch(e){}
+ P.plans.forEach(p=>{p.status=p.status||'draft';p.comments=p.comments||[];p.up=p.up||p.at||0});saveLocal();sched()}
+const saveP=p=>{if(p){p.dirty=1;p.bad='';p.up=Date.now()}saveLocal();if(p)sched()};
+
+/* ---------- offline template (used when AI is not available) ---------- */
+function template0(c){
+ const T=c.topic,S=c.subject||'the subject',C=c.cls||'the class',d=Math.max(10,Number(c.dur)||40);
+ const m=(f,min)=>Math.max(min||2,Math.round(d*f));const a=m(.15),b=m(.3),e=m(.2),g=m(.15);
+ const ev=d-a-b-e-g;
+ return{
+  prior:`Pupils have been taught earlier ideas in ${S} that lead into "${T}" and can answer simple questions about them.`,
+  objectives:[`state what "${T}" means`,`explain the main points of "${T}" in their own words`,`give at least two examples of "${T}" from everyday life`,`answer questions on "${T}" correctly`],
+  materials:`Chalkboard or whiteboard, markers, charts or pictures on "${T}", approved ${S} textbook, pupils' notebooks.`,
+  refs:`Approved ${C} ${S} textbook; ${S} curriculum and scheme of work for the term.`,
+  note:`## Meaning\nWrite the meaning or definition of ${T} here.\n\n## Main points\n1. \n2. \n3. \n\n## Examples\n1. \n2. \n\n## Importance\n\n## Summary\n`,
+  intro:`The teacher greets the class, revises the last lesson with two or three quick questions, then writes the topic "${T}" on the board and asks pupils what they already know about it.`,
+  steps:[
+   {title:'Introduction and explanation',teacher:`Explains "${T}" step by step, writes key points and definitions on the board and uses charts or pictures.`,pupils:'Listen, ask questions and copy the key points into their notebooks.',min:a+b},
+   {title:'Examples and demonstration',teacher:`Gives worked examples or a demonstration of "${T}" and links it to pupils' daily life.`,pupils:'Observe, answer questions and give their own examples.',min:e},
+   {title:'Pupils\' activity',teacher:'Divides the class into small groups, gives a short task on the topic and moves round to help.',pupils:'Work in groups on the task and share their answers with the class.',min:g},
+   {title:'Evaluation and correction',teacher:'Asks the evaluation questions, marks answers and corrects common mistakes.',pupils:'Answer the questions and correct their work.',min:Math.max(2,ev)}],
+  evaluation:[`What is "${T}"?`,`State two important points about "${T}".`,`Give one example of "${T}" from everyday life.`,`Explain "${T}" in your own words.`,`Why is "${T}" useful or important?`],
+  summary:`The teacher summarises the main points of "${T}" and checks that every pupil has them in their notebook.`,
+  assignment:`Write short notes on "${T}" and give three examples. Read ahead in the ${S} textbook.`}}
+
+/* ---------- plan helpers ---------- */
+const lines=s=>String(s||'').split('\n').map(x=>x.replace(/^\s*(\d+[.)]|[-•*])\s*/,'').trim()).filter(Boolean);
+const OP='By the end of the lesson, the students should be able to';
+const stripPre=(v,t)=>{const x=String(v||'').replace(/^\s*by the end of the (?:lesson|class)[^a-z]*(?:the\s+)?(?:students?|pupils?|learners?)\s+should\s+be\s+able\s+to[\s:,.-]*/i,'').replace(/^\s*to\s+/i,'');return t?x.trim():x};
+const joinL=a=>(Array.isArray(a)?a:lines(a)).map(String).join('\n'),objL=a=>(Array.isArray(a)?a:lines(a)).map(x=>stripPre(x,1)).filter(Boolean).join('\n');
+function normalise(pl){const st=Array.isArray(pl.steps)?pl.steps:[];
+ return{note:String(pl.note||''),prior:String(pl.prior||''),objectives:objL(pl.objectives),materials:String(pl.materials||''),refs:String(pl.refs||''),intro:String(pl.intro||''),
+  steps:st.map(s=>({title:String(s.title||''),teacher:String(s.teacher||''),pupils:String(s.pupils||''),board:String(s.board||''),min:Number(s.min)||''})),
+  evaluation:joinL(pl.evaluation),summary:String(pl.summary||''),assignment:String(pl.assignment||'')}}
+const blank=()=>({note:'',prior:'',objectives:'',materials:'',refs:'',intro:'',steps:[{title:'Step 1',teacher:'',pupils:'',board:'',min:''}],evaluation:'',summary:'',assignment:''});
+function template(c){const t=normalise(template0(c));t.steps.forEach((s,i)=>s.board=i==0?`TOPIC: ${c.topic}\n• Meaning\n• Key points`:i==1?'Examples:\n1.\n2.':i==2?'Group task':'Evaluation answers');return t}
+const hasF=f=>!!(f.note||f.intro||f.objectives||f.steps.some(s=>s.teacher||s.pupils||s.board));
+
+/* ---------- Nigerian class / term / week / status lists ---------- */
+const TM=['1st Term','2nd Term','3rd Term'],CL=[['Nursery',['Nursery 1','Nursery 2','Nursery 3']],['Primary',[1,2,3,4,5,6].map(n=>'Primary '+n)],['Junior Secondary',['JSS 1','JSS 2','JSS 3']],['Senior Secondary',['SS 1','SS 2','SS 3']]],ST={draft:'Draft',pending:'Pending Approval',approved:'Approved'};
+const nk=s=>String(s).toLowerCase().replace(/\s+/g,''),wk=w=>String(w||'').replace(/\D/g,''),st=p=>p.status||'draft';
+const defTerm=()=>{const t=String(set().term||'');return /3|third/i.test(t)?TM[2]:/2|second/i.test(t)?TM[1]:TM[0]};
+const clsRank=c=>{const i=CL.flatMap(x=>x[1]).indexOf(c);return i<0?99:i};
+function myCls(){if(AC()||!R)return null;const seen=new Set(),a=[...Object.keys(R.cls||{}),...[].concat(R.cl||[])].map(x=>String(x).trim()).filter(x=>{const k=nk(x);if(!k||seen.has(k))return false;seen.add(k);return true});return a.length?a:null}
+function classOpts(sel){const mine=myCls(),m=mine&&mine.map(nk),kn=CL.flatMap(x=>x[1]).map(nk);let g=CL.map(([n,a])=>[n,m?a.filter(x=>m.includes(nk(x))):a]).filter(x=>x[1].length);
+ if(mine){const ex=mine.filter(x=>!kn.includes(nk(x)));if(ex.length)g.push(['Your classes',ex])}
+ if(sel&&!g.some(x=>x[1].includes(sel)))g.push(['Other',[sel]]);
+ return '<option value="">Select class</option>'+g.map(([n,a])=>`<optgroup label="${n}">${a.map(x=>`<option${x==sel?' selected':''}>${esc(x)}</option>`).join('')}</optgroup>`).join('')}
+const termOpts=v=>(TM.includes(v)?'':'<option value="">Select term</option>')+TM.map(t=>`<option${t==v?' selected':''}>${t}</option>`).join('');
+const weekOpts=v=>'<option value="">Week</option>'+Array.from({length:12},(_,i)=>`<option value="${i+1}"${wk(v)==i+1?' selected':''}>Week ${i+1}</option>`).join('');
+const durChips=(v,fn)=>`<div class="chips">${[...new Set([40,80,Number(v)||40])].sort((a,b)=>a-b).map(d=>`<button type="button" class="${d==v?'on':''}" onclick="${fn}(${d})">${d} mins</button>`).join('')}</div>`;
+const stb=p=>`<span class="stt s-${st(p)}">${ST[st(p)]}</span>`;
+const stampH=p=>{const s=set(),m=p.stamp||{};return `<div class="stm">${m.sig?`<img class="sgn" src="${m.sig}" alt="">`:''}<div class="rd">${s.stamp?`<img src="${s.stamp}" alt="" style="height:44px;display:block;margin:0 auto 2px">`:''}APPROVED<br><b>${esc(m.by||'')}</b><br>${m.at?esc(new Date(m.at).toLocaleDateString('en-GB')):''}</div></div>`};
+
+/* ---------- cloud sync (offline first) ---------- */
+const api=(a,x)=>fetch('/.netlify/functions/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,s:SID(),code:CODE(),...x})}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(j.error||'Server error ('+r.status+')'),{st:r.status,j});return j});
+const slim=p=>({id:p.id,cls:p.cls,subject:p.subject,topic:p.topic,term:p.term,week:p.week,date:p.date,dur:p.dur,pupils:p.pupils,teacher:p.teacher,f:p.f,status:p.status});
+let stT;function sched(){clearTimeout(stT);stT=setTimeout(sync,1500)}
+function badge(){const e=$('#sy');if(!e)return;const n=P.plans.filter(p=>p.dirty).length;let c,t;
+ if(SY.busy){c='sy ing';t='Syncing…'}else if(n||!navigator.onLine||!SY.ok){c='sy loc';t=n?'Saved locally · '+n+' waiting':'Saved locally'}else{c='sy ok';t='Synced to cloud'}
+ e.className=c;e.textContent=t;e.title=c=='sy ok'?'Everything is saved on the server':'Your work is safe on this phone and will upload when the network returns'}
+async function sync(){if(SY.busy)return;if(!P.k||!CODE()||!navigator.onLine){SY.ok=0;return badge()}
+ SY.busy=1;badge();let ch=0,sc=0;
+ try{for(const p of P.plans.filter(x=>x.dirty&&!x.bad)){const v=p.up;
+   try{const j=await api('lp_save',{own:p.own,plan:slim(p)});P.since=Math.max(P.since,j.plan.rev||0);if(p.up==v){Object.assign(p,j.plan,{dirty:0,srv:1,bad:''});ch=1;sc=1}}
+   catch(e){if(e.st==409&&e.j&&e.j.plan){Object.assign(p,e.j.plan,{dirty:0,srv:1,bad:''});ch=1;sc=1}else if(e.st==400||e.st==403){p.bad=e.message;ch=1;sc=1}else throw e}}
+  const j=await api('lp_list',{since:P.since}),ids=new Set(j.ids);
+  for(const s of j.plans){P.since=Math.max(P.since,s.rev||0);const l=P.plans.find(p=>p.id==s.id);
+   if(!l){P.plans.push({...s,up:s.rev,srv:1});ch=1}
+   else if(!l.dirty){if(l.status!=s.status||(l.comments||[]).length!=(s.comments||[]).length)sc=1;Object.assign(l,s,{up:Math.max(l.up||0,s.rev||0),srv:1});ch=1}}
+  const n0=P.plans.length;P.plans=P.plans.filter(p=>p.dirty||!p.srv||ids.has(p.id));if(P.plans.length!=n0){ch=1;sc=1}
+  SY.ok=1}catch(e){SY.ok=0}
+ SY.busy=0;
+ if(ch){saveLocal();const a=document.activeElement;if(V.view=='home')soft();else if(sc&&!SG.d&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()}
+ badge()}
+
+/* ---------- screens ---------- */
+function msg(h,p){return `<div class="card empty"><h3>${h}</h3><p class="mu">${p}</p></div>`}
+function render(){loadR();const s=set(),ok=R&&R.set&&CODE();if(ok)loadP();
+ const hdr=`<header>${s.logo?`<img src="${s.logo}" alt="">`:''}<div><b>${esc(s.school||'Lesson Plans')}</b><small>Lesson plans${AC()?' · Head Teacher / Admin':who()?' · '+esc(who()):''}</small></div>${V.view=='edit'?'<button onclick="home()">← Plans</button>':''}</header>`;
+ let body;
+ if(!ok)body=msg('Log in first','Open the Results app and log in with your access code (teacher or admin). Then come back here.');
+ else if(V.view=='edit'&&cur())body=editor();else{V.view='home';body=homeView()}
+ $('#app').innerHTML=hdr+`<main${V.view=='edit'?' class="wide"':''}>`+body+'</main>';initSg();badge()}
+const dl=(id,items)=>`<datalist id="${id}">${items.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
+const setDur=d=>{V.form.dur=d;render()};
+function homeView(){const f=V.form,subs=[...new Set(Object.values(R.cls||{}).flatMap(c=>c.subjects||[]))];f.term=f.term||defTerm();
+ return `<div class="card"><h3>New lesson plan</h3>
+ <div class="row"><label>Term<select onchange="V.form.term=this.value">${termOpts(f.term)}</select></label><label>Week<select onchange="V.form.week=this.value">${weekOpts(f.week)}</select></label></div>
+ <div class="row"><label>Class<select onchange="V.form.cls=this.value">${classOpts(f.cls)}</select></label><label>Subject<input list="ds" value="${esc(f.subject||'')}" placeholder="e.g. Basic Science" oninput="V.form.subject=this.value"></label></div>${dl('ds',subs)}
+ <div class="lb">Topic</div><div class="tp"><input value="${esc(f.topic||'')}" placeholder="e.g. Parts of a flowering plant" oninput="V.form.topic=this.value"><button class="pri ai" id="gb" onclick="gen()">✨<span class="lg"> Generate with AI</span></button></div>
+ <div class="row"><label>Date<input type="date" value="${esc(f.date||'')}" onchange="V.form.date=this.value"></label><div><div class="lb">Duration</div>${durChips(f.dur,'setDur')}</div></div>
+ <button onclick="mine()">✍️ Write it myself</button>
+ <p class="mu">Generate follows the Nigerian (NERDC) curriculum for the class and term and fills every part for you to edit. No network? Write it yourself and it syncs later.</p></div>`+listView()}
+function listView(){const adm=AC(),F=V.fl;let L=P.plans.slice();const cs=[...new Set(L.map(p=>p.cls).filter(Boolean))].sort((a,b)=>clsRank(a)-clsRank(b)||a.localeCompare(b)),np=L.filter(p=>st(p)=='pending').length;
+ if(F.cls)L=L.filter(p=>p.cls==F.cls);if(F.st)L=L.filter(p=>st(p)==F.st);
+ const g={};L.sort((a,b)=>(b.up||0)-(a.up||0)).forEach(p=>(g[p.cls||'No class']=g[p.cls||'No class']||[]).push(p));
+ const row=p=>`<div class="rw"><div class="nm">${esc(p.topic||'Untitled')}<div class="mu">${esc([p.subject,p.term,wk(p.week)?'Week '+wk(p.week):'',adm&&p.owner?p.owner:'',p.date?fd(p.date):''].filter(Boolean).join(' · '))}</div></div>${stb(p)}<button class="sm" onclick="openP('${p.id}')">Open</button><button class="sm dn" onclick="delP('${p.id}')">✕</button></div>`;
+ const flt=`<div class="row">${cs.length>1?`<select onchange="V.fl.cls=this.value;render()"><option value="">All classes</option>${cs.map(c=>`<option${c==F.cls?' selected':''}>${esc(c)}</option>`).join('')}</select>`:''}${adm?`<select onchange="V.fl.st=this.value;render()"><option value="">All statuses</option>${Object.keys(ST).map(k=>`<option value="${k}"${k==F.st?' selected':''}>${ST[k]}</option>`).join('')}</select>`:''}</div>`;
+ return `<div class="card"><h3>${adm?'All lesson plans':'My lesson plans'}</h3>${adm&&np?`<div class="alert"><span>⏳ ${np} plan${np>1?'s':''} waiting for your approval</span><button class="sm" onclick="V.fl.st='pending';render()">Show</button></div>`:''}${P.plans.length&&(cs.length>1||adm)?flt:''}${L.length?Object.keys(g).map(c=>`<h4 class="grp">${esc(c)} <span>${g[c].length}</span></h4>`+g[c].map(row).join('')).join(''):`<p class="mu">${P.plans.length?'No plans match this filter.':'No plans yet. Plans you create are saved on this phone and sync when you have network.'}</p>`}</div>`}
+function startPlan(f,body,note){const id=uid()+uid(),t=Date.now(),p={id,at:t,up:t,cls:(f.cls||'').trim(),subject:(f.subject||'').trim(),topic:(f.topic||'').trim(),term:f.term||defTerm(),week:f.week||'',date:f.date||new Date().toISOString().slice(0,10),dur:Number(f.dur)||40,pupils:'',teacher:who()||'Head Teacher',status:'draft',comments:[],f:body,note:note||''};P.plans.push(p);saveP(p);V.id=id;V.view='edit';render();scrollTo(0,0)}
+const need=f=>!(f.topic||'').trim()?'Enter a topic first':!f.cls?'Choose the class':!(f.subject||'').trim()?'Enter the subject':'';
+function mine(){const m=need(V.form);if(m)return toast(m);startPlan(V.form,blank())}
+async function gen(into){const tg=into?cur():null,f=tg||V.form,m=need(f);if(m)return toast(m);
+ if(!navigator.onLine)return toast('AI needs network. Use "Write it myself" now and try AI later');if(V.busy)return;
+ if(tg&&hasF(tg.f)&&!confirm('Replace the objectives, note and steps with an AI version?'))return;
+ V.busy=1;const bid=tg?'#gb2':'#gb',job=Array.from({length:3},()=>Math.random().toString(36).slice(2,9)).join('').slice(0,24).padEnd(12,'a'),t0=Date.now(),tpl=normalise(template(f));
+ const tick=setInterval(()=>{const b=$(bid);if(b){b.disabled=true;b.textContent='Writing… '+Math.round((Date.now()-t0)/1000)+'s'}},1000);const b0=$(bid);if(b0){b0.disabled=true;b0.textContent='Writing…'}
+ const post=o=>fetch('/.netlify/functions/'+o.fn,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o.body)});
+ let pl=null,note='';
+ try{const r0=await post({fn:'lesson-background',body:{job,s:SID(),code:CODE(),cls:f.cls,subject:f.subject,topic:f.topic,dur:f.dur,term:f.term,week:wk(f.week)}});
+  if(r0.status==401)throw Error('Wrong code — log in again in Results');if(r0.status>=300)throw Error('The AI service is not available ('+r0.status+')');
+  while(!pl){if(Date.now()-t0>240000)throw Error('AI took too long');await new Promise(r=>setTimeout(r,2500));
+   const r=await post({fn:'api',body:{a:'lesson_get',s:SID(),code:CODE(),job}}),j=await r.json().catch(()=>({}));
+   if(!r.ok)throw Error(j.error||'Server error');
+   if(j.status=='error')throw Error(j.error||'AI error');
+   if(j.status=='done'){const q=normalise(j.plan||{});if(!q.objectives||!q.steps.length)throw Error('The AI plan came back incomplete');if(!String((j.plan||{}).note||'').trim())note='The lesson note could not be written';else q.note=String(j.plan.note).trim();pl=q}}}
+ catch(e){note=e.message}
+ clearInterval(tick);V.busy=0;
+ if(!pl){pl=tpl;note=note+' — a template was used. Edit it to fit your topic.'}else if(note){pl.note=tpl.note;note+=' — an empty note outline was added.'}
+ if(tg){tg.f=pl;tg.note=note;saveP(tg);render()}else startPlan(f,pl,note);if(note)toast(note)}
+const openP=id=>{V.id=id;V.view='edit';V.rc='';render();scrollTo(0,0)};
+const home=()=>{V.view='home';V.id=null;render()};
+async function delP(id){const p=P.plans.find(x=>x.id==id);if(!p)return;if(!AC()&&st(p)=='approved')return toast('Approved plans are locked');if(!confirm('Delete the plan "'+(p.topic||'Untitled')+'"?'))return;
+ if(p.srv){if(!navigator.onLine)return toast('Connect to the internet to delete a synced plan');try{await api('lp_del',{own:p.own,id})}catch(e){return toast(e.message)}}
+ P.plans=P.plans.filter(x=>x.id!=id);saveLocal();render()}
+
+/* ---------- editor ---------- */
+const hf=(k,l,t,ph)=>{const p=cur();return `<label>${l}<input ${t?`type="${t}" `:''}value="${esc(p[k]||'')}" ${ph?`placeholder="${ph}" `:''}onchange="setH('${k}',this.value)"></label>`};
+const ta=(k,l,r,ph)=>`<label>${l}<textarea rows="${r||3}" placeholder="${ph||''}" onchange="setF('${k}',this.value)">${esc(cur().f[k])}</textarea></label>`;
+const sl=(k,l,o)=>`<label>${l}<select onchange="setH('${k}',this.value)">${o}</select></label>`;
+const oArr=()=>{const a=String(cur().f.objectives||'').split('\n');return a.length?a:['']};
+const oSave=a=>{cur().f.objectives=a.join('\n');saveP(cur())};
+const keep=fn=>{const y=scrollY;fn();render();scrollTo(0,y)};
+const objEd=()=>oArr().map((x,i)=>`<div class="or"><b>${i+1}.</b><input value="${esc(x)}" placeholder="e.g. state the meaning of…" oninput="this.value=stripPre(this.value)" onchange="setO(${i},this.value)"><button type="button" class="sm dn" onclick="delO(${i})">✕</button></div>`).join('')+`<button type="button" class="sm" onclick="addO()">+ Add objective</button>`;
+const setO=(i,v)=>{const a=oArr();a[i]=stripPre(v,1);oSave(a)},addO=()=>keep(()=>{const a=oArr();a.push('');oSave(a)}),delO=i=>keep(()=>{const a=oArr();a.splice(i,1);oSave(a.length?a:[''])});
+const exportBtn=()=>`<div class="xm"><button class="pri" onclick="this.nextElementSibling.classList.toggle('on')">⬇ Export (A4) ▾</button><div class="mn"><button onclick="docPdf(0)">📄 Download as PDF</button><button onclick="docDocx()">📝 Download as MS Word (.docx)</button><button onclick="docPdf(1)">📤 Share PDF</button><p class="mu">Laid out on A4 paper for school inspections.</p></div></div>`;
+function stCard(p){const adm=AC(),lock=!adm&&st(p)=='approved';
+ return `<div class="card"><div class="rw" style="padding-top:0"><div class="nm">Status &nbsp;${stb(p)}</div>${!adm&&st(p)=='draft'?`<button class="pri sm" onclick="setSt('pending')">📨 Submit for approval</button>`:''}${!adm&&st(p)=='pending'?`<button class="sm" onclick="setSt('draft')">Withdraw</button>`:''}</div>
+ ${p.bad?`<p class="dn">Not synced: ${esc(p.bad)}</p>`:''}${lock?'<p class="mu">🔒 Approved by the Head Teacher, so this plan is locked.</p>':''}
+ ${(p.comments||[]).map(c=>`<div class="cm"><b>${esc(c.by)}</b> <span class="mu">${esc(new Date(c.at).toLocaleDateString('en-GB'))}</span><br>${esc(c.t)}</div>`).join('')}${st(p)=='approved'&&p.stamp?stampH(p):''}</div>`}
+const setSt=v=>{const p=cur();p.status=v;saveP(p);render()};
+function review(p){if(!AC())return '';return `<div class="card"><h3>Head Teacher / Principal review</h3>
+ <label>Comment for the teacher<textarea rows="3" placeholder="Remarks, corrections needed…" oninput="V.rc=this.value">${esc(V.rc)}</textarea></label>
+ <label>Your name and title<input value="${esc(V.rn)}" placeholder="e.g. Mrs A. Okoye, Head Teacher" oninput="V.rn=this.value"></label>
+ <div class="lb">Signature (draw with your finger)</div><canvas id="sg" width="600" height="180"></canvas>
+ <div class="row"><button onclick="sgClr()">Clear</button><button class="pri" onclick="rev('approved')">✔ Approve &amp; stamp</button><button onclick="rev('draft')">↩ Return for correction</button></div></div>`}
+function initSg(){const c=$('#sg');if(!c)return;const x=c.getContext('2d');x.lineWidth=3;x.lineCap='round';x.strokeStyle='#111';SG.d=0;SG.cl=0;
+ const sv=localStorage.getItem('lp_sg');if(sv){const im=new Image();im.onload=()=>x.drawImage(im,0,0,c.width,c.height);im.src=sv}
+ const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};let dr=0;
+ c.onpointerdown=e=>{dr=1;SG.d=1;SG.cl=0;c.setPointerCapture(e.pointerId);const[a,b]=pt(e);x.beginPath();x.moveTo(a,b);e.preventDefault()};
+ c.onpointermove=e=>{if(!dr)return;const[a,b]=pt(e);x.lineTo(a,b);x.stroke()};c.onpointerup=c.onpointercancel=()=>{dr=0}}
+const sgClr=()=>{const c=$('#sg');c.getContext('2d').clearRect(0,0,c.width,c.height);SG.d=0;SG.cl=1;localStorage.removeItem('lp_sg')};
+async function rev(s2){const p=cur();if(!navigator.onLine)return toast('Review needs internet');const nm=V.rn.trim(),cm=V.rc.trim();
+ if(s2=='approved'&&!nm)return toast('Enter your name and title for the stamp');if(s2=='draft'&&!cm)return toast('Add a comment so the teacher knows what to fix');
+ if(p.dirty)await sync();if(!p.srv)return toast('This plan has not synced yet. Try again with network');
+ localStorage.setItem('lp_rn',nm);let sig='';if(s2=='approved'){if(SG.d){sig=$('#sg').toDataURL('image/png');localStorage.setItem('lp_sg',sig)}else if(!SG.cl)sig=localStorage.getItem('lp_sg')||''}
+ try{const j=await api('lp_review',{own:p.own,id:p.id,status:s2,comment:cm,by:nm,sig});Object.assign(p,j.plan,{dirty:0,srv:1,up:j.plan.rev});V.rc='';P.since=Math.max(P.since,j.plan.rev||0);saveLocal();toast(s2=='approved'?'Approved and stamped':'Returned to the teacher');render()}catch(e){toast(e.message)}}
+function editor(){const p=cur(),f=p.f,adm=AC(),lock=!adm&&st(p)=='approved';
+ const steps=f.steps.map((s,i)=>`<div class="card in"><div class="row" style="margin-top:0"><input placeholder="Step title" value="${esc(s.title)}" onchange="setS(${i},'title',this.value)"><input type="number" inputmode="numeric" placeholder="Minutes" style="max-width:110px" value="${esc(s.min)}" onchange="setS(${i},'min',this.value)"></div>
+  <div class="g3"><div class="c"><label>👩‍🏫 Teacher's Activities<textarea rows="5" onchange="setS(${i},'teacher',this.value)">${esc(s.teacher)}</textarea></label></div>
+  <div class="c s"><label>🧑‍🎓 Students' Activities<textarea rows="5" onchange="setS(${i},'pupils',this.value)">${esc(s.pupils)}</textarea></label></div>
+  <div class="c b"><label>🖍 Board Summary<textarea class="bb" rows="5" placeholder="What goes on the board…" onchange="setS(${i},'board',this.value)">${esc(s.board)}</textarea></label></div></div>
+  <button type="button" class="sm dn" style="margin-top:8px" onclick="delS(${i})">Remove step</button></div>`).join('');
+ return `${p.note?`<div class="card" style="border-color:#f59e0b"><b>Note</b><p class="mu" style="margin:4px 0 8px">${esc(p.note)}</p><button class="sm" onclick="cur().note='';saveP(cur());render()">Dismiss</button></div>`:''}${stCard(p)}
+ <fieldset class="fs"${lock?' disabled':''}>
+ <div class="card"><h3>Details</h3><div class="row">${sl('term','Term',termOpts(p.term))}${sl('week','Week',weekOpts(p.week))}</div><div class="row">${sl('cls','Class',classOpts(p.cls))}${hf('subject','Subject')}</div>
+  <div class="lb">Topic</div><div class="tp"><input value="${esc(p.topic)}" onchange="setH('topic',this.value)"><button type="button" class="pri ai" id="gb2" onclick="gen(1)">✨<span class="lg"> Fill with AI</span></button></div>
+  <div class="row">${hf('date','Date','date')}<div><div class="lb">Duration</div>${durChips(p.dur,'setDurE')}</div></div><div class="row">${hf('pupils','No. of students','number')}${hf('teacher','Teacher')}</div></div>
+ <div class="card"><h3>Objectives</h3><div class="op">${OP}…</div>${objEd()}</div>
+ <div class="card"><h3>Lesson plan</h3>${ta('prior','Previous knowledge',2)}${ta('materials','Instructional materials',2)}${ta('refs','Reference materials',2)}${ta('intro','Introduction',3)}${ta('note','Lesson note (what the teacher writes on the board and students copy)',10,'Write the note on the topic here')}</div>
+ <div class="card"><h3>Lesson presentation</h3>${steps}<button type="button" onclick="addS()">+ Add step</button></div>
+ <div class="card">${ta('evaluation','Evaluation questions (one per line)',4)}${ta('summary','Summary / conclusion',2)}${ta('assignment','Assignment',2)}</div></fieldset>
+ ${review(p)}
+ <div class="card"><h3>Export</h3><div class="row"><button class="pri" onclick="showDoc()">👁 Preview (A4)</button>${exportBtn()}</div><p class="mu">Changes save on this phone straight away and sync when you have network.</p></div>`}
+const setH=(k,v)=>{const p=cur();p[k]=k=='dur'?Number(v)||40:String(v).trim();saveP(p)},setDurE=d=>{setH('dur',d);keep(()=>0)};
+const setF=(k,v)=>{cur().f[k]=v;saveP(cur())},setS=(i,k,v)=>{cur().f.steps[i][k]=k=='min'?(v===''?'':Number(v)||0):v;saveP(cur())};
+const addS=()=>keep(()=>{const f=cur().f;f.steps.push({title:'Step '+(f.steps.length+1),teacher:'',pupils:'',board:'',min:''});saveP(cur())});
+function delS(i){if(!confirm('Remove this step?'))return;keep(()=>{cur().f.steps.splice(i,1);saveP(cur())})}
+
+/* ---------- printable document ---------- */
+const para=s=>esc(s).replace(/\n/g,'<br>'),ol=s=>`<ol>${lines(s).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+function noteLine(l){l=l.trimEnd();if(!l.trim())return '';const h=l.match(/^#{1,4}\s*(.+)/);if(h)return `<h5>${esc(h[1])}</h5>`;if(/^\s*(?:[-•*]|\d+[.)])\s+\S/.test(l))return `<div class="li">${esc(l.trim())}</div>`;return `<p>${esc(l)}</p>`}
+function noteBlocks(t){t=String(t||'').trim();if(!t)return[];const secs=[];t.split('\n').forEach(l=>{if(/^#{1,4}\s/.test(l)||!secs.length)secs.push([]);secs[secs.length-1].push(l)});
+ const out=[];secs.forEach(sec=>{const h=sec.map(noteLine).join('');if(h)out.push(h)});return out}
+function blocks(p){const s=set(),f=p.f,tot=f.steps.reduce((a,x)=>a+(Number(x.min)||0),0),bl=(h,b)=>`<div class="bl"><h4>${h}</h4>${b}</div>`,out=[],w=wk(p.week),m=p.stamp||{},cm=(p.comments||[]).slice(-1)[0];
+ out.push(`<div class="lh">${s.logo?`<img src="${s.logo}" alt="">`:''}<div><b>${esc(s.school)}</b>${s.tag?`<i>${esc(s.tag)}</i>`:''}</div></div><h1>LESSON PLAN</h1><table><tr><th>Term</th><td>${esc(p.term)}</td><th>Week</th><td>${w?'Week '+esc(w):esc(p.week)}</td></tr><tr><th>Class</th><td>${esc(p.cls)}</td><th>Subject</th><td>${esc(p.subject)}</td></tr><tr><th>Topic</th><td colspan="3">${esc(p.topic)}</td></tr><tr><th>Date</th><td>${p.date?esc(fd(p.date)):''}</td><th>Duration</th><td>${p.dur?esc(p.dur)+' minutes':''}</td></tr><tr><th>No. of students</th><td>${esc(p.pupils)}</td><th>Teacher</th><td>${esc(p.teacher)}</td></tr><tr><th>Status</th><td colspan="3"><b>${ST[st(p)]}</b>${st(p)=='approved'&&m.by?' by '+esc(m.by)+(m.at?', '+esc(new Date(m.at).toLocaleDateString('en-GB')):''):''}</td></tr></table>`);
+ if(lines(f.objectives).length)out.push(bl('Objectives',`<p>${OP}:</p>${ol(f.objectives)}`));
+ [['prior','Previous knowledge'],['materials','Instructional materials'],['refs','Reference materials'],['intro','Introduction']].forEach(([k,h])=>{if(f[k].trim())out.push(bl(h,`<p>${para(f[k])}</p>`))});
+ noteBlocks(f.note).forEach((h,i)=>out.push(`<div class="bl nt">${i?'':'<h4>Lesson note</h4>'}${h}</div>`));
+ if(f.steps.length)out.push(`<div class="bl"><h4>Lesson presentation${tot?` (${tot} minutes)`:''}</h4></div>`);
+ f.steps.forEach((x,i)=>out.push(`<div class="stp"><div class="sh"><span>Step ${i+1}: ${esc(x.title.replace(/^Step\s*\d+\s*[:.-]?\s*/i,''))}</span><span>${x.min?esc(x.min)+' min':''}</span></div><div class="sc"><div><small>Teacher's Activities</small>${para(x.teacher)}</div><div><small>Students' Activities</small>${para(x.pupils)}</div><div class="bd"><small>Board Summary</small>${para(x.board)}</div></div></div>`));
+ if(lines(f.evaluation).length)out.push(bl('Evaluation',ol(f.evaluation)));
+ if(f.summary.trim())out.push(bl('Summary / conclusion',`<p>${para(f.summary)}</p>`));
+ if(f.assignment.trim())out.push(bl('Assignment',`<p>${para(f.assignment)}</p>`));
+ if(cm&&st(p)!='draft'||cm&&st(p)=='approved')out.push(`<p class="rm"><b>Head Teacher's remarks:</b> ${esc(cm.t)}</p>`);
+ out.push(`<div class="sg"><div><div class="sp"></div><div class="ln">Teacher's signature</div></div><div><div class="sp">${st(p)=='approved'?stampH(p):''}</div><div class="ln">Head Teacher's signature &amp; stamp</div></div></div>`);return out}
+function pages(p,flat){const st=`--c:${col()}`,MAXH=1123-88-4,box=document.createElement('div');box.className='lpg';box.style.cssText=`position:fixed;left:-10000px;top:0;height:auto;overflow:visible;border:0;${st}`;document.body.appendChild(box);
+ const B=blocks(p),hs=B.map(h=>{box.innerHTML=`<div style="display:flow-root">${h}</div>`;return box.firstElementChild.getBoundingClientRect().height});box.remove();
+ const out=[];let g=[],h=0;B.forEach((b,i)=>{if(g.length&&h+hs[i]>MAXH){out.push(g);g=[];h=0}g.push(b);h+=hs[i]});if(g.length)out.push(g);
+ return out.map(g=>`<div class="lpg${flat?' flat':''}" style="${st}">${g.join('')}</div>`)}
+function showDoc(){const p=cur();$('#m').innerHTML=`<div class="bar"><button onclick="closeM()">✕ Close</button>${exportBtn()}</div>${pages(p,0).join('')}`;
+ $('#m').style.display='block';$('#m').scrollTop=0;$('#m').style.setProperty('--z',Math.min(1,(document.documentElement.clientWidth-16)/794))}
+const closeM=()=>{$('#m').style.display='none';$('#m').innerHTML=''};
+const lib=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=()=>j(Error('Could not load the PDF tool (check internet)'));document.head.appendChild(s)});
+function dlf(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+async function docPdf(share){const p=cur();if(!p)return;toast('Making PDF…');
+ try{if(!window.html2canvas)await lib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');if(!window.jspdf)await lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  const H=pages(p,1),D=new jspdf.jsPDF('p','mm','a4'),box=document.createElement('div');box.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff';document.body.appendChild(box);
+  try{for(let i=0;i<H.length;i++){box.innerHTML=H[i];const c=await html2canvas(box.firstChild,{scale:2,backgroundColor:'#fff',windowWidth:794});if(i)D.addPage();D.addImage(c.toDataURL('image/jpeg',.93),'JPEG',0,0,210,297)}}finally{box.remove()}
+  D.setProperties({title:'Lesson plan - '+p.topic});const b=D.output('blob'),nm=slug('Lesson_plan_'+(p.subject?p.subject+'_':'')+p.topic)+'.pdf';
+  if(share){const f=new File([b],nm,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'Lesson plan: '+p.topic});else{dlf(b,nm);toast('Saved – open it to share')}}else{dlf(b,nm);toast('PDF ready')}}
+ catch(e){if(e.name!='AbortError')toast(e.message)}}
+
+async function docDocx(){const p=cur();if(!p)return;toast('Making Word file…');
+ try{if(!window.JSZip)await lib('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+  const s=set(),f=p.f,C='15803D',w=wk(p.week),m=p.stamp||{},x=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
+  const r=(t,o)=>`<w:r><w:rPr>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}<w:color w:val="${o.c||'000000'}"/><w:sz w:val="${o.s||22}"/><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/></w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
+  const pr=(t,o)=>{o=o||{};return `<w:p><w:pPr><w:spacing w:before="${o.sb||0}" w:after="${o.sa==null?60:o.sa}"/>${o.a?`<w:jc w:val="${o.a}"/>`:''}${o.bd?`<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="${C}"/></w:pBdr>`:''}</w:pPr>${String(t).split('\n').map((l,i)=>(i?'<w:r><w:br/></w:r>':'')+r(l,o)).join('')}</w:p>`};
+  const tc=(c,wd,o)=>{o=o||{};return `<w:tc><w:tcPr><w:tcW w:w="${wd}" w:type="dxa"/>${o.sp?`<w:gridSpan w:val="${o.sp}"/>`:''}${o.f?`<w:shd w:val="clear" w:color="auto" w:fill="${o.f}"/>`:''}</w:tcPr>${c}</w:tc>`};
+  const tb=(rows,ws)=>`<w:tbl><w:tblPr><w:tblW w:w="${ws.reduce((a,b)=>a+b,0)}" w:type="dxa"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="single" w:sz="4" w:space="0" w:color="888888"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${ws.map(v=>`<w:gridCol w:w="${v}"/>`).join('')}</w:tblGrid>${rows.map(q=>`<w:tr>${q}</w:tr>`).join('')}</w:tbl>${pr('',{sa:0})}`;
+  const H=t=>pr(t,{b:1,c:C,s:24,bd:1,sb:140,sa:60}),W=[1700,3253,1700,3253],th=(t,i)=>tc(pr(t,{b:1,sa:0}),W[i],{f:'E8F3EA'}),td=(t,i,sp)=>tc(pr(t,{sa:0}),sp?W[1]+W[2]+W[3]:W[i],{sp});
+  const stx=ST[st(p)]+(st(p)=='approved'&&m.by?' by '+m.by+(m.at?', '+new Date(m.at).toLocaleDateString('en-GB'):''):'');
+  const B=[pr(s.school||'',{b:1,s:32,c:C,a:'center',sa:20}),s.tag?pr(s.tag,{i:1,s:20,a:'center'}):'',pr('LESSON PLAN',{b:1,s:28,c:C,a:'center',sa:120}),
+   tb([th('Term',0)+td(p.term,1)+th('Week',2)+td(w?'Week '+w:p.week,3),th('Class',0)+td(p.cls,1)+th('Subject',2)+td(p.subject,3),th('Topic',0)+td(p.topic,1,1),th('Date',0)+td(p.date?fd(p.date):'',1)+th('Duration',2)+td(p.dur?p.dur+' minutes':'',3),th('No. of students',0)+td(p.pupils,1)+th('Teacher',2)+td(p.teacher,3),th('Status',0)+td(stx,1,1)],W)];
+  if(lines(f.objectives).length){B.push(H('Objectives'),pr(OP+':',{i:1}));lines(f.objectives).forEach((l,i)=>B.push(pr((i+1)+'. '+l)))}
+  [['prior','Previous knowledge'],['materials','Instructional materials'],['refs','Reference materials'],['intro','Introduction']].forEach(([k,t])=>{if(f[k].trim())B.push(H(t),pr(f[k]))});
+  if(f.note.trim()){B.push(H('Lesson note'));f.note.split('\n').forEach(l=>{if(!l.trim())return;const q=l.match(/^#{1,4}\s*(.+)/);B.push(q?pr(q[1],{b:1,sb:80}):pr(l.trim()))})}
+  if(f.steps.length){const SW=[3300,3300,3306],hd=['Teacher\'s Activities','Students\' Activities','Board Summary'].map((t,i)=>tc(pr(t,{b:1,c:'FFFFFF',sa:0}),SW[i],{f:C})).join(''),rows=[hd];
+   f.steps.forEach((q,i)=>{rows.push(tc(pr(`Step ${i+1}: ${q.title.replace(/^Step\s*\d+\s*[:.-]?\s*/i,'')}${q.min?' ('+q.min+' min)':''}`,{b:1,sa:0}),9906,{sp:3,f:'E8F3EA'}));rows.push(tc(pr(q.teacher),SW[0])+tc(pr(q.pupils),SW[1])+tc(pr(q.board),SW[2],{f:'F1F8F3'}))});
+   B.push(H('Lesson presentation'),tb(rows,SW))}
+  if(lines(f.evaluation).length){B.push(H('Evaluation'));lines(f.evaluation).forEach((l,i)=>B.push(pr((i+1)+'. '+l)))}
+  if(f.summary.trim())B.push(H('Summary / conclusion'),pr(f.summary));if(f.assignment.trim())B.push(H('Assignment'),pr(f.assignment));
+  const cm=(p.comments||[]).slice(-1)[0];if(cm)B.push(pr("Head Teacher's remarks: "+cm.t,{i:1,sb:100}));
+  B.push(pr('',{sb:360}),tb([tc(pr("Teacher's signature: ______________________",{sa:0}),4953)+tc(pr("Head Teacher's signature & stamp: ______________"+(st(p)=='approved'&&m.by?'\nApproved: '+m.by:''),{sa:0}),4953)],[4953,4953]));
+  const z=new JSZip(),X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  z.file('[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  z.file('_rels/.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  z.file('word/document.xml',X+`<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${B.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`);
+  const b=await z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});dlf(b,slug('Lesson_plan_'+(p.subject?p.subject+'_':'')+p.topic)+'.docx');toast('Word file ready')}
+ catch(e){toast(e.message)}}
+
+const soft=()=>{const e=document.activeElement;if(!(e&&/INPUT|TEXTAREA|SELECT/.test(e.tagName)&&$('#app').contains(e))&&$('#m').style.display!='block'&&!V.busy&&V.view=='home')render()};
+addEventListener('storage',e=>{if(e.key=='res1'||e.key=='res_adm'||e.key=='res_tch'||e.key==null)soft()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){soft();sync()}});
+addEventListener('online',()=>sync());addEventListener('offline',badge);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();sync();setInterval(()=>{if(!document.hidden)sync()},60000);
+</script></body></html>
